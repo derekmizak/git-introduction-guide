@@ -1,0 +1,1171 @@
+# Complete Git Guide for Students
+## Comprehensive Reference Based on Cloud Platform Development Week 4
+
+---
+
+# 📑 TABLE OF CONTENTS
+
+## Part 1: Fundamentals
+1. [Introduction to Git](#1-introduction-to-git)
+2. [Getting Started](#2-getting-started)
+3. [Git Basics](#3-git-basics)
+4. [Understanding Git Areas](#4-understanding-git-areas)
+5. [Working with Files](#5-working-with-files)
+6. [Viewing History](#6-viewing-history)
+
+## Part 2: Branching and Advanced Operations
+7. [Branching Fundamentals](#7-branching-fundamentals)
+8. [Understanding HEAD](#8-understanding-head)
+9. [Merging Strategies](#9-merging-strategies)
+10. [Resolving Conflicts](#10-resolving-conflicts)
+
+## Part 3: Advanced Local Operations
+11. [Stashing](#11-stashing)
+12. [Resetting and Reverting](#12-resetting-and-reverting)
+13. [Git Reflog](#13-git-reflog)
+14. [Navigation Through History](#14-navigation-through-history)
+
+## Part 4: Remote Repositories
+15. [Understanding Remote Repositories](#15-understanding-remote-repositories)
+16. [Working with Origin](#16-working-with-origin)
+17. [Push, Pull, and Fetch](#17-push-pull-and-fetch)
+18. [Pull Requests](#18-pull-requests)
+19. [Collaboration Workflows](#19-collaboration-workflows)
+
+## Part 5: Practical Application
+20. [Best Practices](#20-best-practices)
+21. [Common Workflows](#21-common-workflows)
+22. [Troubleshooting Guide](#22-troubleshooting-guide)
+23. [Exercises and Practice](#23-exercises-and-practice)
+24. [Quick Reference](#24-quick-reference)
+
+---
+
+# PART 1: FUNDAMENTALS
+
+---
+
+# 1. Introduction to Git
+
+## What is Git?
+
+Git is a **distributed version control system** that tracks changes in files and allows multiple developers to collaborate efficiently on projects.
+
+### Key Concepts
+
+**Version Control System (VCS):**
+- Tracks changes to files over time
+- Allows you to recall specific versions later
+- Enables collaboration among multiple developers
+- Provides a complete history of project evolution
+
+**Distributed:**
+- Every developer has a full copy of the project history
+- Work offline and sync when needed
+- No single point of failure
+- Fast operations (most operations are local)
+
+## Why Use Git?
+
+### 1. **Collaboration**
+Multiple developers can work on different features simultaneously without interfering with each other's work.
+
+### 2. **Tracking**
+Git records every change made in the project, including:
+- Who made the change
+- When it was made
+- What was changed
+- Why it was changed (commit message)
+
+### 3. **Rolling Back**
+Easily revert to previous versions if something breaks or if you need to undo changes.
+
+### 4. **Branching**
+Create isolated development environments (branches) without affecting the main codebase.
+
+### 5. **Experimentation**
+Try new features safely in branches without risk to the main project.
+
+### 6. **Backup**
+Your repository serves as a backup of your entire project history.
+
+## History of Git
+
+### Creation Story
+
+**Creator:** Linus Torvalds (also created Linux)
+
+**Year:** 2005
+
+**Why Was Git Created?**
+
+In 2005, the Linux kernel development team needed a new version control system after they stopped using a proprietary system called BitKeeper. Linus Torvalds wanted a system that was:
+
+- **Fast**: Could handle large projects quickly
+- **Distributed**: Every developer has full history
+- **Reliable**: Strong data integrity guarantees
+- **Flexible**: Support for non-linear development (branching)
+
+### Key Principles Behind Git
+
+1. **Speed**: Designed to handle large projects efficiently
+2. **Distributed Development**: Every developer has complete project history
+3. **Strong Integrity**: Every commit is securely hashed (SHA-1), preventing tampering
+4. **Non-linear Development**: Powerful branching and merging capabilities
+
+### Git vs Other Version Control Systems
+
+| Feature | Git | SVN | CVS |
+|---------|-----|-----|-----|
+| Type | Distributed | Centralized | Centralized |
+| Speed | Very Fast | Moderate | Slow |
+| Offline Work | Yes | Limited | No |
+| Branching | Excellent | Poor | Poor |
+| Learning Curve | Steeper | Moderate | Easy |
+
+---
+
+# 2. Getting Started
+
+## Installation
+
+### Windows
+1. Download from [git-scm.com](https://git-scm.com)
+2. Run installer
+3. Follow installation wizard
+4. Verify: Open Command Prompt and type `git --version`
+
+### macOS
+**Option 1: Homebrew**
+```bash
+brew install git
+```
+
+**Option 2: Xcode Command Line Tools**
+```bash
+xcode-select --install
+```
+
+**Option 3: Download**
+Download from [git-scm.com](https://git-scm.com)
+
+### Linux (Ubuntu/Debian)
+```bash
+sudo apt-get update
+sudo apt-get install git
+```
+
+### Verify Installation
+```bash
+git --version
+```
+
+Expected output: `git version 2.x.x`
+
+## Initial Configuration
+
+After installing Git, configure your identity. This information will be associated with your commits.
+
+### Set Your Name
+```bash
+git config --global user.name "Your Name"
+```
+
+### Set Your Email
+```bash
+git config --global user.email "your.email@example.com"
+```
+
+### Set Default Branch Name (Recommended)
+```bash
+git config --global init.defaultBranch main
+```
+
+### Set Default Text Editor (Optional)
+```bash
+# For VS Code
+git config --global core.editor "code --wait"
+
+# For Nano
+git config --global core.editor nano
+
+# For Vim
+git config --global core.editor vim
+```
+
+### View Your Configuration
+```bash
+# View all settings
+git config --list
+
+# View specific setting
+git config user.name
+git config user.email
+```
+
+### Configuration Levels
+
+Git has three configuration levels:
+
+1. **System** (`--system`): Applies to all users on the system
+2. **Global** (`--global`): Applies to all repositories for current user
+3. **Local** (no flag): Applies only to current repository
+
+### Useful Configuration Options
+
+```bash
+# Enable color output
+git config --global color.ui auto
+
+# Set default push behavior
+git config --global push.default simple
+
+# Set line ending handling (Windows)
+git config --global core.autocrlf true
+
+# Set line ending handling (Mac/Linux)
+git config --global core.autocrlf input
+```
+
+## Creating a Repository
+
+### Method 1: Initialize a New Repository
+
+Create a Git repository in an existing directory:
+
+```bash
+# Navigate to your project directory
+cd my-project
+
+# Initialize Git repository
+git init
+```
+
+**What happens:**
+- Creates a hidden `.git` directory
+- This directory contains all Git metadata
+- Your directory is now a Git repository!
+
+**Verify:**
+```bash
+ls -la
+# You should see a .git directory
+```
+
+### Method 2: Clone an Existing Repository
+
+Copy a repository from a remote location (like GitHub):
+
+```bash
+# Clone a repository
+git clone <repository_url>
+
+# Example
+git clone https://github.com/username/repository.git
+```
+
+**What happens:**
+- Downloads the entire repository
+- Creates a directory with the repository name
+- Automatically sets up remote tracking
+
+**Clone into a specific directory:**
+```bash
+git clone <repository_url> my-directory-name
+```
+
+**Clone a specific branch:**
+```bash
+git clone -b branch-name <repository_url>
+```
+
+### Practical Example: Starting a New Project
+
+```bash
+# Create project directory
+mkdir my-awesome-project
+cd my-awesome-project
+
+# Initialize Git
+git init
+
+# Create a README file
+echo "# My Awesome Project" > README.md
+
+# Check status
+git status
+
+# Add the file
+git add README.md
+
+# Make first commit
+git commit -m "Initial commit: Add README"
+
+# Verify
+git log
+```
+
+---
+
+# 3. Git Basics
+
+## The Basic Git Workflow
+
+The fundamental Git workflow consists of three main steps:
+
+1. **Modify** files in your working directory
+2. **Stage** changes you want to include in the next commit
+3. **Commit** the staged changes to your repository
+
+### Visual Representation
+
+```
+Working Directory  →  Staging Area  →  Repository
+    (edit)         →    (git add)    →  (git commit)
+```
+
+## Essential Git Commands
+
+### 1. Check Repository Status
+
+```bash
+git status
+```
+
+**What it shows:**
+- Current branch
+- Files that have been modified
+- Files that are staged for commit
+- Files that are untracked
+
+**Example output:**
+```
+On branch main
+Changes not staged for commit:
+  modified:   README.md
+
+Untracked files:
+  new-file.txt
+```
+
+### 2. Stage Changes
+
+```bash
+# Stage a specific file
+git add filename.txt
+
+# Stage all files in current directory
+git add .
+
+# Stage all modified files
+git add -A
+
+# Stage all files with specific extension
+git add *.js
+
+# Stage interactively
+git add -p
+```
+
+**Best Practice:** Review changes before staging
+```bash
+git status
+git diff        # See unstaged changes
+git add file.txt
+git status      # Verify what's staged
+```
+
+### 3. Commit Changes
+
+```bash
+# Commit with inline message
+git commit -m "Your commit message"
+
+# Commit with detailed message (opens editor)
+git commit
+
+# Commit all modified tracked files (skip staging)
+git commit -a -m "Your commit message"
+
+# Amend the last commit
+git commit --amend
+```
+
+**Commit Message Best Practices:**
+
+✅ **Good commit messages:**
+```
+Add user authentication feature
+Fix login bug when password contains special characters
+Update README with installation instructions
+Refactor database connection logic
+```
+
+❌ **Bad commit messages:**
+```
+Update
+Fixed stuff
+Changes
+WIP
+asdf
+```
+
+**Format for detailed messages:**
+```
+Short summary (50 chars or less)
+
+More detailed explanation if needed. Wrap at 72 characters.
+Explain what and why, not how.
+
+- Bullet points are okay
+- Use present tense: "Fix bug" not "Fixed bug"
+```
+
+### 4. View Commit History
+
+```bash
+# Full detailed log
+git log
+
+# Compact one-line per commit
+git log --oneline
+
+# Visual graph of branches
+git log --graph --oneline --all
+
+# Show last N commits
+git log -5
+
+# Show commits by author
+git log --author="Your Name"
+
+# Show commits since date
+git log --since="2024-01-01"
+
+# Show commits with file changes
+git log --stat
+
+# Show commits affecting specific file
+git log -- filename.txt
+```
+
+### 5. View Changes
+
+```bash
+# Show unstaged changes
+git diff
+
+# Show staged changes
+git diff --staged
+# or
+git diff --cached
+
+# Show changes in specific file
+git diff filename.txt
+
+# Show changes between commits
+git diff commit1 commit2
+
+# Show changes between branches
+git diff branch1 branch2
+```
+
+## Complete Workflow Example
+
+```bash
+# 1. Check current status
+git status
+
+# 2. Create/modify files
+echo "Hello World" > hello.txt
+echo "# My Project" > README.md
+
+# 3. Check status again
+git status
+# Shows: hello.txt and README.md as untracked
+
+# 4. Stage files
+git add hello.txt README.md
+
+# 5. Check status
+git status
+# Shows: files staged for commit
+
+# 6. Commit
+git commit -m "Add hello.txt and README.md"
+
+# 7. Verify
+git log --oneline
+
+# 8. Make changes
+echo "New content" >> hello.txt
+
+# 9. Check what changed
+git diff
+
+# 10. Stage and commit
+git add hello.txt
+git commit -m "Update hello.txt with new content"
+
+# 11. View history
+git log --oneline
+```
+
+---
+
+# 4. Understanding Git Areas
+
+Git operates with three main areas that files move through:
+
+## The Three Areas
+
+### 1. Working Directory
+- Your actual project files
+- Where you edit and create files
+- Untracked or modified files live here
+
+### 2. Staging Area (Index)
+- Temporary area between working directory and repository
+- Files staged for next commit
+- Allows selective commits
+- Also called "Index"
+
+### 3. Repository (.git directory)
+- Permanent storage of commits
+- Complete project history
+- All committed snapshots
+
+## Visual Representation
+
+```
+┌─────────────────────┐
+│  Working Directory  │ ← You edit files here
+│                     │
+│  - index.html      │
+│  - style.css       │
+│  - script.js       │
+└─────────────────────┘
+         │
+         │ git add
+         ↓
+┌─────────────────────┐
+│   Staging Area      │ ← Files ready to commit
+│    (Index)          │
+│                     │
+│  + index.html      │
+│  + style.css       │
+└─────────────────────┘
+         │
+         │ git commit
+         ↓
+┌─────────────────────┐
+│   Repository        │ ← Permanent history
+│   (.git directory)  │
+│                     │
+│  Commit 1          │
+│  Commit 2          │
+│  Commit 3          │
+└─────────────────────┘
+```
+
+## File States in Git
+
+Files in your repository can be in one of four states:
+
+### 1. Untracked
+- New files Git doesn't know about
+- Not in any commits yet
+- Won't be included in commits unless staged
+
+```bash
+# Create new file
+echo "test" > newfile.txt
+
+# Status shows untracked
+git status
+# Untracked files:
+#   newfile.txt
+```
+
+### 2. Unmodified
+- File is tracked and hasn't changed since last commit
+- In sync with repository
+
+### 3. Modified
+- File has changed but not staged
+- Changes in working directory only
+
+```bash
+# Modify file
+echo "more content" >> README.md
+
+# Status shows modified
+git status
+# Changes not staged for commit:
+#   modified: README.md
+```
+
+### 4. Staged
+- File is marked for next commit
+- In staging area
+
+```bash
+# Stage the file
+git add README.md
+
+# Status shows staged
+git status
+# Changes to be committed:
+#   modified: README.md
+```
+
+## Moving Files Between Areas
+
+### Working Directory → Staging Area
+```bash
+git add <file>          # Stage specific file
+git add .               # Stage all files
+git add -A              # Stage all files (including deletions)
+git add -u              # Stage modified and deleted files only
+```
+
+### Staging Area → Repository
+```bash
+git commit -m "message"  # Commit staged changes
+```
+
+### Unstage Files (Staging → Working)
+```bash
+git restore --staged <file>   # Git 2.23+
+# or
+git reset HEAD <file>          # Older Git versions
+```
+
+### Discard Changes (Working Directory)
+```bash
+git restore <file>             # Git 2.23+
+# or
+git checkout -- <file>         # Older Git versions
+```
+
+⚠️ **WARNING:** Discarding changes is permanent - they cannot be recovered!
+
+## Practical Examples
+
+### Example 1: Selective Staging
+
+```bash
+# Modify multiple files
+echo "changes" >> file1.txt
+echo "changes" >> file2.txt
+echo "changes" >> file3.txt
+
+# Stage only some files
+git add file1.txt file2.txt
+
+# Commit only staged files
+git commit -m "Update file1 and file2"
+
+# file3.txt remains modified but uncommitted
+```
+
+### Example 2: Staging Parts of a File
+
+```bash
+# Interactively stage parts of a file
+git add -p filename.txt
+
+# Git will show each change and ask:
+# Stage this hunk [y,n,q,a,d,e,?]?
+# y - stage this hunk
+# n - don't stage this hunk
+# s - split into smaller hunks
+# e - manually edit the hunk
+```
+
+### Example 3: Checking What's Where
+
+```bash
+# See what's in working directory
+git status
+
+# See what's staged
+git diff --staged
+
+# See what's not staged
+git diff
+
+# See what's committed
+git log
+```
+
+---
+
+# 5. Working with Files
+
+## The .gitignore File
+
+### What is .gitignore?
+
+A `.gitignore` file tells Git which files or directories to ignore and not track in version control.
+
+### Why Use .gitignore?
+
+**Prevent committing:**
+- Temporary files
+- Build outputs
+- System files
+- Dependency folders
+- Sensitive information (API keys, passwords)
+- IDE/editor specific files
+- Log files
+
+### Creating .gitignore
+
+```bash
+# Create .gitignore file
+touch .gitignore
+
+# Edit with your preferred editor
+nano .gitignore
+```
+
+### Common .gitignore Patterns
+
+```bash
+# Ignore specific file
+config.txt
+
+# Ignore all files with extension
+*.log
+*.tmp
+*.class
+
+# Ignore entire directory
+node_modules/
+build/
+dist/
+
+# Ignore files in specific directory
+logs/*.log
+
+# Ignore all .txt files in current directory only
+/*.txt
+
+# Ignore all .txt files in any directory
+**/*.txt
+
+# Exception: Don't ignore this file
+!important.log
+
+# Ignore files matching pattern
+*~
+.DS_Store
+Thumbs.db
+```
+
+### Example .gitignore for Different Projects
+
+**Python Project:**
+```
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+```
+
+**Node.js Project:**
+```
+# Dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Environment
+.env
+.env.local
+
+# Build
+build/
+dist/
+.next/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+```
+
+**Java Project:**
+```
+# Compiled
+*.class
+*.jar
+*.war
+
+# Build
+target/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+.eclipse/
+
+# OS
+.DS_Store
+```
+
+### Using gitignore.io
+
+**Website:** [gitignore.io](https://gitignore.io)
+
+**Steps:**
+1. Visit gitignore.io
+2. Enter your technologies (e.g., "Python, VisualStudioCode, macOS")
+3. Click "Create"
+4. Copy the generated content
+5. Paste into your `.gitignore` file
+
+**Command Line (using API):**
+```bash
+# Generate .gitignore for Python
+curl -L https://www.toptal.com/developers/gitignore/api/python > .gitignore
+
+# Multiple technologies
+curl -L https://www.toptal.com/developers/gitignore/api/python,node,vscode > .gitignore
+```
+
+### Adding .gitignore to Repository
+
+```bash
+# Create .gitignore
+touch .gitignore
+
+# Edit it (add patterns)
+nano .gitignore
+
+# Stage it
+git add .gitignore
+
+# Commit it
+git commit -m "Add .gitignore file"
+```
+
+### Ignoring Already Tracked Files
+
+If you've already committed files that should be ignored:
+
+```bash
+# Remove from Git but keep in working directory
+git rm --cached filename.txt
+
+# Remove directory
+git rm --cached -r directory/
+
+# Commit the removal
+git commit -m "Remove tracked files now in .gitignore"
+```
+
+### Global .gitignore
+
+Create a global `.gitignore` for files you never want to commit:
+
+```bash
+# Create global .gitignore
+touch ~/.gitignore_global
+
+# Configure Git to use it
+git config --global core.excludesfile ~/.gitignore_global
+
+# Add common patterns
+echo ".DS_Store" >> ~/.gitignore_global
+echo "Thumbs.db" >> ~/.gitignore_global
+echo "*.swp" >> ~/.gitignore_global
+```
+
+### Checking if Files Are Ignored
+
+```bash
+# Check if specific file is ignored
+git check-ignore -v filename.txt
+
+# Check multiple files
+git check-ignore -v file1.txt file2.txt file3.txt
+
+# List all ignored files
+git status --ignored
+```
+
+---
+
+# 6. Viewing History
+
+## Basic Log Commands
+
+### Simple Log
+```bash
+# Full commit history
+git log
+
+# Output shows:
+# - Commit hash
+# - Author
+# - Date
+# - Commit message
+```
+
+### One-line Log
+```bash
+# Compact view
+git log --oneline
+
+# Shows:
+# - Short commit hash (7 chars)
+# - Commit message
+```
+
+### Graphical Log
+```bash
+# Visual branch structure
+git log --graph --oneline --all
+
+# Shows:
+# - Branch structure
+# - Merge points
+# - All branches
+```
+
+## Filtering Log Output
+
+### By Number of Commits
+```bash
+# Last 5 commits
+git log -5
+
+# Last 10 commits
+git log -10 --oneline
+```
+
+### By Author
+```bash
+# Commits by specific author
+git log --author="John Doe"
+
+# Multiple authors
+git log --author="John\|Jane"
+```
+
+### By Date
+```bash
+# Since specific date
+git log --since="2024-01-01"
+
+# Until specific date
+git log --until="2024-12-31"
+
+# Date range
+git log --since="2 weeks ago" --until="today"
+
+# Relative dates
+git log --since="1 week ago"
+git log --since="3 days ago"
+git log --after="2024-01-01" --before="2024-02-01"
+```
+
+### By Commit Message
+```bash
+# Search commit messages
+git log --grep="bug fix"
+
+# Case insensitive
+git log --grep="feature" -i
+
+# Multiple search terms
+git log --grep="bug" --grep="fix"
+```
+
+### By File
+```bash
+# Commits affecting specific file
+git log -- filename.txt
+
+# Multiple files
+git log -- file1.txt file2.txt
+
+# Files in directory
+git log -- src/
+```
+
+### By Content Changes
+```bash
+# Find commits that added/removed specific text
+git log -S "function_name"
+
+# Find commits that changed text matching regex
+git log -G "regex_pattern"
+```
+
+## Formatting Log Output
+
+### Custom Format
+```bash
+# Custom format
+git log --pretty=format:"%h - %an, %ar : %s"
+
+# Common placeholders:
+# %h - Short commit hash
+# %H - Full commit hash
+# %an - Author name
+# %ae - Author email
+# %ad - Author date
+# %ar - Author date, relative
+# %s - Subject (commit message)
+```
+
+### With File Statistics
+```bash
+# Show files changed in each commit
+git log --stat
+
+# Show file names only
+git log --name-only
+
+# Show file names with status
+git log --name-status
+```
+
+### With Patch
+```bash
+# Show actual changes in each commit
+git log -p
+
+# Show changes for specific file
+git log -p -- filename.txt
+
+# Show changes for last 3 commits
+git log -p -3
+```
+
+## Advanced Log Queries
+
+### Commits Not in Another Branch
+```bash
+# Commits in branch-A but not in branch-B
+git log branch-B..branch-A
+
+# Commits in current branch not in main
+git log main..HEAD
+```
+
+### Merge Commits Only
+```bash
+# Show only merge commits
+git log --merges
+
+# Show only non-merge commits
+git log --no-merges
+```
+
+### First Parent Only
+```bash
+# Follow only first parent (useful for merge-heavy histories)
+git log --first-parent
+```
+
+## Viewing Specific Commits
+
+### Show Commit Details
+```bash
+# Full details of specific commit
+git show commit-hash
+
+# Short hash works too
+git show abc1234
+
+# Show specific file in specific commit
+git show commit-hash:path/to/file.txt
+
+# Show commit with stat
+git show --stat commit-hash
+```
+
+### Compare Commits
+```bash
+# Difference between two commits
+git diff commit1 commit2
+
+# Difference between commit and current
+git diff commit-hash
+
+# Difference in specific file
+git diff commit1 commit2 -- filename.txt
+```
+
+## Practical Examples
+
+### Example 1: Find When Feature Was Added
+```bash
+# Search for feature-related commits
+git log --all --grep="feature" --oneline
+
+# Check commits affecting feature files
+git log --all -- src/features/
+```
+
+### Example 2: Review Last Week's Work
+```bash
+# All commits from last week
+git log --since="1 week ago" --oneline
+
+# Your commits from last week
+git log --since="1 week ago" --author="Your Name"
+
+# With details
+git log --since="1 week ago" --stat
+```
+
+### Example 3: Track File History
+```bash
+# See all changes to a file
+git log -p -- important-file.txt
+
+# See who last modified each line
+git blame important-file.txt
+
+# Follow file renames
+git log --follow -- renamed-file.txt
+```
+
+### Example 4: Find Bug Introduction
+```bash
+# Search for when text was added
+git log -S "buggy_function"
+
+# Show commits with that text
+git log -p -S "buggy_function"
+```
+
+---
+
+*End of Part 1*
+*Continue to Part 2 for Branching, Merging, and Advanced Topics*
