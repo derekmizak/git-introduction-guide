@@ -30,8 +30,6 @@
 # Stash all changes (staged and unstaged)
 git stash
 
-# Or with message
-git stash save "Work in progress on feature X"
 
 # Newer syntax (Git 2.16+)
 git stash push -m "Work in progress on feature X"
