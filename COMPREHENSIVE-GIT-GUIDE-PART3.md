@@ -251,10 +251,55 @@ git stash pop
 
 ## Understanding Reset vs Revert
 
-| Command | What it does | Safe for shared branches? |
-|---------|--------------|---------------------------|
-| `git reset` | Moves HEAD, rewrites history | ❌ No |
-| `git revert` | Creates new commit that undoes changes | ✅ Yes |
+Both `git reset` and `git revert` help you undo changes in Git, but they work in fundamentally different ways. Choosing the right one is crucial to avoid problems in collaborative projects.
+
+### Quick Comparison Table
+
+| Command | What it does | Safe for shared branches? | Preserves history? | When to use |
+|---------|--------------|---------------------------|-------------------|-------------|
+| `git reset` | Moves HEAD pointer backward, rewrites history | ❌ No | ❌ No | Local commits only |
+| `git revert` | Creates new commit that undoes changes | ✅ Yes | ✅ Yes | Pushed/shared commits |
+
+### The Key Difference
+
+**Think of it this way:**
+- **`git reset`** is like using an eraser - it removes commits from history as if they never happened
+- **`git revert`** is like using correction fluid - it keeps the mistake visible but adds a fix on top
+
+### Visual Comparison
+
+**Original State:**
+```
+A → B → C → D ← HEAD (main)
+```
+
+**After `git reset --hard B`:**
+```
+A → B ← HEAD (main)
+    (C and D are gone from history!)
+```
+
+**After `git revert D` then `git revert C`:**
+```
+A → B → C → D → D' → C' ← HEAD (main)
+    (C' undoes C, D' undoes D, history preserved)
+```
+
+### Why the Distinction Matters
+
+**The Golden Rule:**
+> Never rewrite history that has been pushed to a shared repository!
+
+When you push commits, other developers may have based their work on them. Using `git reset` removes those commits, creating conflicts and confusion for your team.
+
+**Scenario:**
+1. You push commits A → B → C
+2. Teammate pulls and creates commit D based on C
+3. You reset to B (removing C)
+4. Teammate tries to push - Git shows confusing conflicts
+5. Team's history is now broken 😱
+
+**Solution:** Use `git revert` instead, which safely adds new commits without breaking anyone's work.
 
 ## Git Reset
 
