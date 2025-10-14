@@ -1767,7 +1767,7 @@ After:   A ─ B ─ C ─ D' ─ E'
 
 ### Community
 - [Stack Overflow](https://stackoverflow.com/questions/tagged/git)
-- [Git Discussions](https://github.com/git/git/discussions)
+
 
 ## Key Takeaways
 

@@ -1167,5 +1167,570 @@ git log -p -S "buggy_function"
 
 ---
 
+## Understanding git show - Inspecting Commits
+
+### What is git show?
+
+`git show` is your window into any commit in your repository's history. Think of it as a "magnifying glass" that lets you examine exactly what changed in a specific commit, including the full content of those changes.
+
+**Why it's important:**
+- Review what you or teammates did in specific commits
+- Understand changes before applying them
+- Debug when something broke
+- Learn from historical code
+
+### Basic git show Usage
+
+```bash
+# Show the most recent commit
+git show
+
+# Show a specific commit
+git show abc1234
+
+# Show a commit using full hash
+git show 1a2b3c4d5e6f7g8h9i0j
+```
+
+**What you see:**
+```
+commit abc1234567890... (the full hash)
+Author: Your Name <your.email@example.com>
+Date:   Mon Jan 15 10:30:00 2024 +0100
+
+    Add user authentication feature
+
+diff --git a/auth.js b/auth.js
+new file mode 100644
+index 0000000..1234567
+--- /dev/null
++++ b/auth.js
+@@ -0,0 +1,10 @@
++function authenticate(user, password) {
++  // authentication logic
++  return true;
++}
+```
+
+### Using HEAD References
+
+This is where `git show` becomes really powerful for students!
+
+#### What is HEAD?
+
+HEAD is a pointer to your current commit. Think of it like a "you are here" marker in your commit history.
+
+```bash
+# Show current commit (where HEAD points)
+git show HEAD
+
+# Show the commit before HEAD (parent)
+git show HEAD~1
+# or simply
+git show HEAD~
+
+# Show 2 commits before HEAD
+git show HEAD~2
+
+# Show 3 commits before HEAD
+git show HEAD~3
+
+# Show 5 commits before HEAD
+git show HEAD~5
+```
+
+**Visual explanation:**
+```
+Commits:  A → B → C → D → E ← HEAD (current)
+          ↑   ↑   ↑   ↑   ↑
+HEAD~4 ───┘   │   │   │   │
+HEAD~3 ───────┘   │   │   │
+HEAD~2 ───────────┘   │   │
+HEAD~1 ───────────────┘   │
+HEAD ─────────────────────┘
+```
+
+### Practical Examples with git show HEAD
+
+#### Example 1: Review What You Just Committed
+
+```bash
+# You just made a commit
+git commit -m "Fix login bug"
+
+# Immediately review what you committed
+git show HEAD
+
+# This shows:
+# - Commit message
+# - Author and date
+# - All changes (diff)
+```
+
+**Use case:** Double-check you committed the right changes before pushing.
+
+#### Example 2: Check Previous Work
+
+```bash
+# What did I do in my last commit?
+git show HEAD~1
+
+# What about 3 commits ago?
+git show HEAD~3
+
+# Compare with current
+git show HEAD
+```
+
+**Use case:** Reviewing your recent work history without scrolling through logs.
+
+#### Example 3: Review Specific Files
+
+```bash
+# Show how a specific file looked in HEAD
+git show HEAD:path/to/file.js
+
+# Show how it looked 3 commits ago
+git show HEAD~3:path/to/file.js
+
+# Show changes to specific file in last commit
+git show HEAD -- filename.txt
+```
+
+**Use case:** Track how a specific file evolved over time.
+
+#### Example 4: Debugging - When Did It Break?
+
+**Scenario:** Your code works now but broke 5 commits ago. Let's investigate:
+
+```bash
+# Check current state
+git show HEAD:app.js
+
+# Check 2 commits ago
+git show HEAD~2:app.js
+
+# Check 5 commits ago (when it broke)
+git show HEAD~5:app.js
+
+# See the exact changes that broke it
+git show HEAD~5
+```
+
+### Advanced git show Options
+
+```bash
+# Show only the commit message and stats
+git show HEAD --stat
+
+# Show only file names that changed
+git show HEAD --name-only
+
+# Show file names with status (Added, Modified, Deleted)
+git show HEAD --name-status
+
+# Don't show the diff, just commit info
+git show HEAD --no-patch
+
+# Show with more context lines
+git show HEAD -U10  # 10 lines of context
+```
+
+### Complete Workflow Example
+
+```bash
+# Scenario: Reviewing your last 3 commits
+
+# 1. See what you just committed
+git show HEAD
+# Shows: Latest commit with full diff
+
+# 2. Check the commit before that
+git show HEAD~1
+# Shows: Previous commit
+
+# 3. And the one before that
+git show HEAD~2
+# Shows: Commit from 2 commits ago
+
+# 4. Compare them
+git show HEAD --stat     # What files in latest?
+git show HEAD~1 --stat   # What files in previous?
+
+# 5. Look at a specific file's evolution
+git show HEAD:README.md
+git show HEAD~2:README.md
+```
+
+### When to Use git show
+
+✅ **Use git show when:**
+- You want to see what's in a specific commit
+- Reviewing someone else's work
+- Debugging when something broke
+- Learning from past changes
+- Preparing to cherry-pick or revert
+
+---
+
+## Mastering git diff - Comparing Changes
+
+### What is git diff?
+
+`git diff` shows the **differences** between various states of your repository. It's like a "spot the difference" game for your code, showing exactly what lines were added, removed, or modified.
+
+**Why it's crucial:**
+- Review changes before committing
+- See what teammates changed
+- Understand what's different between branches
+- Catch mistakes before they become commits
+
+### Understanding git diff Output
+
+When you run `git diff`, you see something like this:
+
+```diff
+diff --git a/app.js b/app.js
+index abc1234..def5678 100644
+--- a/app.js
++++ b/app.js
+@@ -10,7 +10,8 @@ function calculateTotal(items) {
+   let total = 0;
+   for (let item of items) {
+-    total += item.price;
++    total += item.price * item.quantity;
++    console.log(`Added ${item.name}`);
+   }
+   return total;
+ }
+```
+
+**Breaking it down:**
+- `---` shows the old version of the file
+- `+++` shows the new version of the file
+- `-` (red) = lines removed
+- `+` (green) = lines added
+- Lines without +/- are context (unchanged)
+- `@@ -10,7 +10,8 @@` shows line numbers (old file, new file)
+
+### Basic git diff Commands
+
+#### 1. See Unstaged Changes
+
+```bash
+# Show all unstaged changes in working directory
+git diff
+
+# What it shows:
+# Changes you made but haven't staged with 'git add'
+```
+
+**Workflow example:**
+```bash
+# Edit a file
+echo "new feature" >> app.js
+
+# See what changed
+git diff
+
+# Output shows exactly what you added/removed
+```
+
+#### 2. See Staged Changes
+
+```bash
+# Show changes that are staged for commit
+git diff --staged
+# or
+git diff --cached
+
+# What it shows:
+# Changes you staged with 'git add' that will go in next commit
+```
+
+**Workflow example:**
+```bash
+# Edit and stage file
+echo "new feature" >> app.js
+git add app.js
+
+# See what you're about to commit
+git diff --staged
+
+# This is what will be in your commit!
+```
+
+#### 3. See All Changes (Staged + Unstaged)
+
+```bash
+# See both staged and unstaged changes
+git diff HEAD
+
+# What it shows:
+# Everything different from last commit
+```
+
+### Comparing Specific Things
+
+#### Compare With Previous Commits
+
+```bash
+# Compare working directory with HEAD
+git diff HEAD
+
+# Compare with previous commit
+git diff HEAD~1
+
+# Compare with 3 commits ago
+git diff HEAD~3
+
+# Compare two specific commits
+git diff abc1234 def5678
+```
+
+**Practical example:**
+```bash
+# "What changed since my last commit?"
+git diff HEAD
+
+# "What changed since 2 commits ago?"
+git diff HEAD~2
+
+# "Show me everything I've done today"
+git diff HEAD~5  # If you made 5 commits today
+```
+
+#### Compare Specific Files
+
+```bash
+# Diff for one file (unstaged changes)
+git diff app.js
+
+# Diff for one file (staged changes)
+git diff --staged app.js
+
+# Compare file between two commits
+git diff HEAD~3 HEAD -- app.js
+
+# Compare file with specific commit
+git diff abc1234 -- app.js
+```
+
+#### Compare Branches
+
+```bash
+# Difference between two branches
+git diff main feature
+
+# What's in feature but not in main
+git diff main..feature
+
+# What changed in feature since branching from main
+git diff main...feature
+```
+
+### Real-World Scenarios
+
+#### Scenario 1: Before Committing
+
+**Best Practice:** Always check what you're committing!
+
+```bash
+# Made changes to multiple files
+git status  # Shows which files changed
+
+# Review unstaged changes
+git diff
+
+# Stage files
+git add app.js config.js
+
+# Review what you're about to commit
+git diff --staged
+
+# Looks good? Commit!
+git commit -m "Add new feature"
+```
+
+#### Scenario 2: Understanding Your Changes
+
+```bash
+# You've been coding for a while...
+# "What did I change again?"
+
+# See all your changes
+git diff HEAD
+
+# Too much? Check one file at a time
+git diff HEAD -- app.js
+git diff HEAD -- utils.js
+
+# Just want file names?
+git diff HEAD --name-only
+```
+
+#### Scenario 3: Reviewing Teammate's Work
+
+```bash
+# Teammate pushed to feature branch
+git fetch origin
+
+# What did they change?
+git diff main origin/feature-branch
+
+# Check specific file they changed
+git diff main origin/feature-branch -- important-file.js
+
+# Get just the file names
+git diff --name-only main origin/feature-branch
+```
+
+#### Scenario 4: Finding When Something Broke
+
+```bash
+# Code works in HEAD but didn't 5 commits ago
+# Find what changed
+
+# See all changes
+git diff HEAD~5 HEAD
+
+# Too much output? Check specific file
+git diff HEAD~5 HEAD -- broken-file.js
+
+# Narrow it down commit by commit
+git diff HEAD~5 HEAD~4
+git diff HEAD~4 HEAD~3
+git diff HEAD~3 HEAD~2
+# Found it!
+```
+
+### Useful git diff Options
+
+```bash
+# Show statistics (files changed, insertions, deletions)
+git diff --stat
+
+# Show only file names
+git diff --name-only
+
+# Show file names with status (M=modified, A=added, D=deleted)
+git diff --name-status
+
+# Ignore whitespace changes
+git diff -w
+
+# Show changes in a specific directory
+git diff HEAD -- src/
+
+# Colorized, word-level diff
+git diff --word-diff
+
+# More context lines
+git diff -U10  # 10 lines of context instead of 3
+```
+
+### Combining git diff with git show
+
+These commands work great together!
+
+```bash
+# See what's in the last commit
+git show HEAD
+
+# See how current state differs from last commit
+git diff HEAD
+
+# See what's in 3rd-to-last commit
+git show HEAD~3
+
+# See how current state differs from 3 commits ago
+git diff HEAD~3
+```
+
+### Complete Student Workflow Example
+
+**Scenario:** You're working on a feature and want to review your progress
+
+```bash
+# 1. Check current status
+git status
+
+# 2. See what you've changed (not yet staged)
+git diff
+
+# Output shows:
+# - Lines you added (green +)
+# - Lines you removed (red -)
+# - Context around changes
+
+# 3. Stage some changes
+git add app.js
+
+# 4. Review what you're about to commit
+git diff --staged
+
+# 5. Make more changes to another file
+echo "more code" >> utils.js
+
+# 6. See all changes (staged + unstaged)
+git diff HEAD
+
+# 7. Commit the staged changes
+git commit -m "Add new feature to app.js"
+
+# 8. Review what you just committed
+git show HEAD
+
+# 9. See how your working directory differs from your new commit
+git diff HEAD
+
+# Only utils.js shows up (not committed yet)
+```
+
+### Quick Reference: git show vs git diff
+
+| Command | What It Shows | When to Use |
+|---------|---------------|-------------|
+| `git show HEAD` | Complete commit with changes | Review a finished commit |
+| `git show HEAD~3` | Commit from 3 commits ago | Check old work |
+| `git diff` | Unstaged changes | Before `git add` |
+| `git diff --staged` | Staged changes | Before `git commit` |
+| `git diff HEAD` | All changes since last commit | Overall progress |
+| `git diff HEAD~3` | Changes since 3 commits ago | See recent progress |
+| `git diff main feature` | Differences between branches | Compare branches |
+
+### Pro Tips for Students
+
+1. **Always diff before committing:**
+   ```bash
+   git diff --staged
+   ```
+   Catches mistakes before they're permanent!
+
+2. **Use HEAD~ to review recent work:**
+   ```bash
+   git show HEAD    # What I just did
+   git show HEAD~1  # What I did before that
+   git show HEAD~2  # What I did before that
+   ```
+
+3. **Combine with other commands:**
+   ```bash
+   git diff HEAD --name-only    # What files changed?
+   git diff HEAD --stat         # Summary of changes
+   git diff HEAD -- app.js      # Check one file
+   ```
+
+4. **When debugging:**
+   ```bash
+   # Start broad
+   git diff HEAD~5 --stat
+
+   # Narrow down
+   git diff HEAD~3 HEAD~2 -- problematic-file.js
+   ```
+
+---
+
 *End of Part 1*
 *Continue to Part 2 for Branching, Merging, and Advanced Topics*
