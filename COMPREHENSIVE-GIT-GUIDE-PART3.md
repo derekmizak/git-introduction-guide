@@ -1392,4 +1392,998 @@ git log --since="1 week ago" --name-only
 
 ---
 
+# 15. Handling Diverged Branches
+
+## What Are Diverged Branches?
+
+Branches diverge when both your local branch and the remote branch have new commits that the other doesn't have. This commonly happens when:
+- You make local commits while someone else pushes to the remote
+- Multiple people work on the same branch
+- You continue working without pulling latest changes
+
+**Visual representation:**
+```
+Remote (origin/main):  A → B → C → D
+                                    ↑ (teammate's commit)
+Local (main):          A → B → C → E
+                                    ↑ (your commit)
+```
+
+Both branches have moved forward from commit C, but in different directions. This is called **divergence**.
+
+## Understanding Fetch vs Pull
+
+Before we solve divergence, let's understand two key commands:
+
+### Git Fetch
+
+`git fetch` downloads commits from remote but **doesn't** change your working directory or current branch.
+
+```bash
+# Download latest from remote
+git fetch origin
+
+# Now you can inspect what changed
+git log origin/main
+
+# Your local branch is unchanged
+git log main
+```
+
+**Think of it as:** "Check what's new on the remote without touching my work."
+
+### Git Pull
+
+`git pull` is actually two commands in one:
+```bash
+git pull = git fetch + git merge
+```
+
+It downloads remote changes AND merges them into your current branch.
+
+```bash
+# Pull latest changes
+git pull origin main
+
+# Equivalent to:
+git fetch origin
+git merge origin/main
+```
+
+## Scenario: Your Branch Has Diverged
+
+**The Situation:**
+You've been working on `main` locally, making commits. Meanwhile, your teammate pushed their commits to the remote. Now you want to push, but Git says:
+
+```bash
+$ git push
+To https://github.com/user/repo.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. Integrate the remote changes before pushing again.
+```
+
+**What happened:** Your branches have diverged!
+
+## Solution 1: Git Pull (Merge Strategy)
+
+The default and safest approach creates a merge commit.
+
+```bash
+# Pull with merge (default behavior)
+git pull origin main
+
+# Or explicitly specify merge
+git pull --no-rebase origin main
+```
+
+**What happens:**
+```
+Before pull:
+Remote: A → B → C → D
+Local:  A → B → C → E
+
+After pull:
+Both:   A → B → C → D → E → M (merge commit)
+                    ↓   ↓   ↑
+                    └───┘ merge
+```
+
+**Complete example:**
+```bash
+# You're working on main
+git checkout main
+
+# Make some commits
+echo "feature code" > feature.js
+git add feature.js
+git commit -m "Add feature"
+
+# Try to push
+git push origin main
+# ERROR: rejected! (branch diverged)
+
+# Solution: Pull with merge
+git pull origin main
+
+# Git opens editor for merge commit message
+# Default: "Merge branch 'main' of https://github.com/..."
+# Save and close
+
+# Now you can push
+git push origin main
+# Success!
+```
+
+**Pros:**
+- ✅ Preserves exact history
+- ✅ Shows when integration happened
+- ✅ Safe - easy to understand what happened
+
+**Cons:**
+- ❌ Creates extra merge commits
+- ❌ History can get cluttered with merges
+- ❌ Graph looks more complex
+
+## Solution 2: Git Pull --rebase (Rebase Strategy)
+
+Rebase rewrites your commits on top of the remote commits, creating a linear history.
+
+```bash
+# Pull with rebase
+git pull --rebase origin main
+```
+
+**What happens:**
+```
+Before pull:
+Remote: A → B → C → D
+Local:  A → B → C → E
+
+After pull --rebase:
+Both:   A → B → C → D → E'
+                        ↑ (your commit, replayed on top)
+```
+
+**Complete example:**
+```bash
+# You're working on main
+git checkout main
+
+# Make commits
+echo "new feature" > file.js
+git add file.js
+git commit -m "Add new feature"
+
+# Try to push
+git push origin main
+# ERROR: rejected! (branch diverged)
+
+# Solution: Pull with rebase
+git pull --rebase origin main
+
+# Your commits are replayed on top
+# If conflicts occur, resolve them:
+# 1. Fix conflicts in files
+# 2. git add conflicted-files
+# 3. git rebase --continue
+
+# Now push
+git push origin main
+# Success! Linear history maintained
+```
+
+**Pros:**
+- ✅ Clean, linear history
+- ✅ No merge commits
+- ✅ Easier to read history
+
+**Cons:**
+- ❌ Rewrites commit history
+- ❌ Can be confusing for beginners
+- ❌ Conflict resolution can be trickier
+
+## Git Fetch + Manual Integration
+
+For more control, fetch first and then decide what to do.
+
+```bash
+# Fetch changes without merging
+git fetch origin
+
+# Check what changed
+git log origin/main
+
+# See the divergence
+git log --oneline --graph --all
+
+# Option 1: Merge
+git merge origin/main
+
+# Option 2: Rebase
+git rebase origin/main
+```
+
+**This workflow is best when:**
+- You want to inspect changes before integrating
+- You need to decide between merge and rebase
+- You're working on complex features
+
+**Complete example:**
+```bash
+# Fetch latest
+git fetch origin
+
+# Compare your branch with remote
+git log main..origin/main
+# Shows commits on remote you don't have
+
+git log origin/main..main
+# Shows commits you have that remote doesn't
+
+# Visualize the divergence
+git log --oneline --graph main origin/main
+
+# Output might show:
+# * e1f2g3h (origin/main) Teammate's commit
+# | * a4b5c6d (HEAD -> main) Your commit
+# |/
+# * abc1234 Common ancestor
+
+# Decide: merge or rebase?
+
+# If merge:
+git merge origin/main
+
+# If rebase:
+git rebase origin/main
+
+# Then push
+git push origin main
+```
+
+## Handling Conflicts During Pull
+
+Whether you use merge or rebase, conflicts can occur.
+
+### Conflicts During Pull (Merge)
+
+```bash
+# Pull with merge
+git pull origin main
+
+# Conflict occurs!
+# Auto-merging file.txt
+# CONFLICT (content): Merge conflict in file.txt
+
+# Check status
+git status
+# both modified: file.txt
+
+# Open file and resolve conflicts
+# Look for conflict markers:
+# <<<<<<< HEAD
+# your changes
+# =======
+# their changes
+# >>>>>>> origin/main
+
+# Edit file to resolve
+vim file.txt
+
+# Stage resolved file
+git add file.txt
+
+# Complete the merge
+git commit -m "Merge remote changes, resolved conflicts"
+
+# Push
+git push origin main
+```
+
+### Conflicts During Pull (Rebase)
+
+```bash
+# Pull with rebase
+git pull --rebase origin main
+
+# Conflict occurs!
+# CONFLICT (content): Merge conflict in file.txt
+# error: could not apply abc1234... Your commit message
+
+# Check status
+git status
+# rebase in progress
+
+# Resolve conflicts
+vim file.txt
+
+# Stage resolved file
+git add file.txt
+
+# Continue rebase
+git rebase --continue
+
+# If more conflicts, repeat the process
+# If you want to abort:
+# git rebase --abort
+
+# After successful rebase, push
+git push origin main
+```
+
+## When to Use Merge vs Rebase
+
+### Use Merge When:
+- ✅ Working on shared/public branches
+- ✅ You want to preserve exact history
+- ✅ Multiple people collaborate on same branch
+- ✅ You want to see when integration happened
+- ✅ You're less experienced with Git
+
+### Use Rebase When:
+- ✅ Working on feature branches
+- ✅ You want clean, linear history
+- ✅ Commits haven't been pushed yet (local only)
+- ✅ You're comfortable with rebase concepts
+- ✅ You want to maintain a tidy history
+
+### Best Practice Workflow
+
+**For main/shared branches: Use merge**
+```bash
+git pull origin main  # Default merge strategy
+```
+
+**For feature branches: Use rebase**
+```bash
+git pull --rebase origin main  # Keep feature commits on top
+```
+
+## Setting Default Pull Strategy
+
+You can configure Git to always use your preferred strategy:
+
+```bash
+# Set merge as default (Git's default)
+git config pull.rebase false
+
+# Set rebase as default
+git config pull.rebase true
+
+# Set fast-forward only (fails if branches diverged)
+git config pull.ff only
+```
+
+**Fast-forward only example:**
+```bash
+# Set ff-only
+git config pull.ff only
+
+# Try to pull when diverged
+git pull origin main
+# fatal: Not possible to fast-forward, aborting.
+
+# This forces you to explicitly choose merge or rebase
+git pull --rebase origin main  # Choose one
+# or
+git pull --no-rebase origin main
+```
+
+## Complete Real-World Workflow Examples
+
+### Example 1: Daily Development Workflow
+
+```bash
+# Start your day - get latest changes
+git checkout main
+git pull origin main
+
+# Create feature branch
+git checkout -b feature-new-login
+
+# Work on feature
+echo "login code" > login.js
+git add login.js
+git commit -m "Implement login feature"
+
+# Before finishing, update with latest main
+git fetch origin
+
+# Rebase your feature on latest main
+git rebase origin/main
+
+# If conflicts, resolve them
+# git add .
+# git rebase --continue
+
+# Push your feature branch
+git push origin feature-new-login
+
+# Create pull request on GitHub/GitLab
+```
+
+### Example 2: Collaborative Branch Workflow
+
+```bash
+# You and teammate both work on 'feature' branch
+
+# You make changes
+git checkout feature
+echo "code" > file1.js
+git commit -am "Add feature part 1"
+
+# Teammate pushes their changes first
+# You try to push
+git push origin feature
+# ERROR: rejected!
+
+# Fetch to see what changed
+git fetch origin
+
+# Check the divergence
+git log --oneline --graph feature origin/feature
+
+# Since you're collaborating, use merge
+git merge origin/feature
+
+# Resolve any conflicts
+git add .
+git commit -m "Merge teammate's changes"
+
+# Now push
+git push origin feature
+```
+
+### Example 3: Recovering from Divergence
+
+```bash
+# You accidentally created divergence
+git status
+# Your branch and 'origin/main' have diverged
+
+# Check what's different
+git fetch origin
+git log --oneline main..origin/main  # What they have
+git log --oneline origin/main..main  # What you have
+
+# Option 1: Keep both histories (merge)
+git merge origin/main
+git push origin main
+
+# Option 2: Put your commits on top (rebase)
+git rebase origin/main
+git push origin main
+
+# Option 3: Discard your commits (if they're wrong)
+git reset --hard origin/main
+# Your commits are gone! (but in reflog)
+
+# Option 4: Save your work and start fresh
+git branch backup-my-work  # Save current state
+git reset --hard origin/main  # Match remote
+# Now you can cherry-pick from backup-my-work if needed
+```
+
+## Quick Reference: Diverged Branches
+
+**Check if branches diverged:**
+```bash
+git fetch origin
+git status
+# Shows: "Your branch and 'origin/main' have diverged"
+```
+
+**Resolve with merge:**
+```bash
+git pull origin main
+# or
+git merge origin/main
+```
+
+**Resolve with rebase:**
+```bash
+git pull --rebase origin main
+# or
+git rebase origin/main
+```
+
+**Inspect before deciding:**
+```bash
+git fetch origin
+git log --graph --oneline main origin/main
+```
+
+**Abort if things go wrong:**
+```bash
+# Abort merge
+git merge --abort
+
+# Abort rebase
+git rebase --abort
+```
+
+---
+
+# 16. Recovering from Accidental Pushes
+
+## The Problem: "I Pushed Something I Shouldn't Have!"
+
+Common scenarios where you accidentally push something:
+- Sensitive data (passwords, API keys, credentials)
+- Large files that shouldn't be in repo
+- Wrong commits or broken code
+- Commits with mistakes that need fixing
+
+**Important warning:**
+> Once something is pushed to a public repository, assume it's compromised forever. Even if you remove it, it may exist in clones, backups, or Git history.
+
+## Scenario 1: "I Just Pushed - Nobody Pulled Yet"
+
+**The Situation:**
+You just pushed a commit and immediately realized it contains a mistake. No one has pulled your changes yet.
+
+**The Solution:**
+You can safely rewrite history if you're quick!
+
+```bash
+# Fix your local branch
+git reset --hard HEAD~1  # Remove last commit
+
+# Or amend the commit
+echo "fixed" > file.txt
+git add file.txt
+git commit --amend -m "Fixed commit"
+
+# Force push (overwrites remote)
+git push --force origin main
+
+# ⚠️ Warning: Only do this if no one pulled your changes!
+```
+
+**Complete example:**
+```bash
+# You committed with wrong message
+git commit -m "Added featrue"  # Typo!
+
+# Push it
+git push origin main
+
+# Immediately realize the typo
+# Fix it locally
+git commit --amend -m "Added feature"  # Fixed!
+
+# Force push
+git push --force origin main
+
+# Success - history rewritten
+```
+
+**When this is safe:**
+- ✅ You just pushed (within seconds/minutes)
+- ✅ No one else is working on this branch
+- ✅ It's your personal branch/fork
+- ✅ You're certain no one pulled yet
+
+**When this is dangerous:**
+- ❌ Others are collaborating on the branch
+- ❌ It's a shared branch like main
+- ❌ Time has passed since push
+- ❌ In a team environment
+
+## Scenario 2: "I Pushed Broken Code"
+
+**The Situation:**
+You pushed commits but they break the build or have bugs. Others may have already pulled.
+
+**The Solution:**
+Use `git revert` to create new commits that undo the changes.
+
+```bash
+# Revert the problematic commit
+git revert abc1234
+
+# Or revert multiple commits
+git revert HEAD~3..HEAD
+
+# Push the revert
+git push origin main
+```
+
+**Complete example:**
+```bash
+# You pushed broken code
+git push origin main
+
+# Build is broken! Tests are failing!
+
+# Find the bad commit
+git log --oneline
+# abc1234 Add new feature (broken!)
+
+# Revert it
+git revert abc1234
+
+# Git opens editor for revert message
+# Save: "Revert 'Add new feature' - caused test failures"
+
+# Push the revert
+git push origin main
+
+# Build is fixed! Your broken code is undone
+# But history shows what happened (good for tracking)
+```
+
+**Why revert is better than reset here:**
+- ✅ Doesn't rewrite history
+- ✅ Safe for shared branches
+- ✅ Others can pull without problems
+- ✅ Audit trail preserved
+
+## Scenario 3: "I Pushed Sensitive Data!"
+
+**The Situation:**
+You accidentally committed and pushed files containing:
+- Passwords or API keys
+- Private keys or certificates
+- Sensitive user data
+- Credentials
+
+**The Solution:**
+This is serious! You need to:
+1. **Immediately** invalidate the exposed credentials
+2. Remove the data from Git history
+3. Prevent it from happening again
+
+### Step 1: Invalidate Credentials FIRST
+
+```bash
+# Before anything else:
+# - Rotate API keys
+# - Change passwords
+# - Revoke certificates
+# - Notify security team if needed
+
+# Assume the data is compromised!
+```
+
+### Step 2: Remove from Git History
+
+**Option A: Using git filter-repo (recommended)**
+
+```bash
+# Install git-filter-repo
+# pip install git-filter-repo
+
+# Remove specific file from all history
+git filter-repo --invert-paths --path secrets.txt
+
+# Remove pattern from all files
+git filter-repo --replace-text <(echo "PASSWORD=secret123==>PASSWORD=REMOVED")
+
+# Force push
+git push --force --all origin
+```
+
+**Option B: Using BFG Repo-Cleaner**
+
+```bash
+# Download BFG: https://rtyley.github.io/bfg-repo-cleaner/
+
+# Remove file from history
+java -jar bfg.jar --delete-files secrets.txt
+
+# Clean up
+git reflog expire --expire=now --all
+git gc --prune=now --aggressive
+
+# Force push
+git push --force --all origin
+```
+
+**Option C: Manual approach (not recommended, but shows concept)**
+
+```bash
+# Create new branch without sensitive commit
+git checkout -b clean-history <commit-before-sensitive-data>
+
+# Cherry-pick good commits
+git cherry-pick <commit-hash>
+
+# Force push new history
+git push --force origin main
+
+# Tell team to re-clone repository
+```
+
+### Step 3: Prevent Future Accidents
+
+```bash
+# Add to .gitignore
+echo "secrets.txt" >> .gitignore
+echo ".env" >> .gitignore
+echo "*.key" >> .gitignore
+echo "credentials.json" >> .gitignore
+
+# Commit gitignore
+git add .gitignore
+git commit -m "Add sensitive files to gitignore"
+
+# Use git-secrets to prevent commits with secrets
+# https://github.com/awslabs/git-secrets
+git secrets --install
+git secrets --register-aws
+```
+
+**Complete example:**
+```bash
+# You accidentally committed .env file
+git add .env
+git commit -m "Update environment"
+git push origin main
+
+# Realize it contains API keys!
+
+# STEP 1: Immediately rotate API keys
+# (Do this in your API dashboard)
+
+# STEP 2: Remove from Git history
+git filter-repo --invert-paths --path .env
+
+# STEP 3: Add to gitignore
+echo ".env" >> .gitignore
+git add .gitignore
+git commit -m "Add .env to gitignore"
+
+# STEP 4: Force push
+git push --force origin main
+
+# STEP 5: Notify team
+# "I rewrote history - please re-clone the repository"
+
+# STEP 6: Setup prevention
+git secrets --install
+```
+
+## Scenario 4: "I Pushed to Wrong Branch"
+
+**The Situation:**
+You meant to push to a feature branch but accidentally pushed to main.
+
+**The Solution:**
+Move commits to correct branch and clean up main.
+
+```bash
+# You're on main with commits meant for feature
+git log --oneline
+# abc1234 Feature commit 3
+# def5678 Feature commit 2
+# ghi9012 Feature commit 1
+
+# Create/checkout feature branch
+git branch feature-new
+# Or: git checkout -b feature-new
+
+# Reset main to before your commits
+git checkout main
+git reset --hard origin/main
+
+# Force push main
+git push --force origin main
+
+# Push feature branch
+git checkout feature-new
+git push origin feature-new
+```
+
+**Complete example:**
+```bash
+# You're working, thinking you're on feature branch
+git checkout main  # Oops, you're actually on main!
+
+# Make commits
+git commit -m "Feature work 1"
+git commit -m "Feature work 2"
+
+# Push
+git push origin main  # Wrong branch!
+
+# Fix it:
+# Save commits to new branch
+git branch feature-actual-name
+
+# Reset main
+git reset --hard origin/main
+
+# Force push main
+git push --force origin main
+
+# Switch to feature branch
+git checkout feature-actual-name
+
+# Push feature
+git push origin feature-actual-name
+
+# Now create PR from feature branch
+```
+
+## Using git push --force Safely
+
+`git push --force` is powerful but dangerous. Here are safer alternatives:
+
+### Use --force-with-lease
+
+```bash
+# Safer than --force
+git push --force-with-lease origin main
+
+# What it does:
+# - Only force pushes if remote hasn't changed
+# - Protects against overwriting others' work
+# - Fails if someone pushed since your last fetch
+```
+
+**Example:**
+```bash
+# You fetch
+git fetch origin
+
+# You rewrite history
+git rebase -i HEAD~3
+
+# You try to push
+git push --force-with-lease origin main
+
+# If someone else pushed in meantime:
+# error: failed to push some refs
+# Tip: Someone pushed to 'main' since you last fetched
+
+# If no one pushed:
+# Successfully force-pushed
+```
+
+### Protected Branches
+
+Configure repository to protect important branches:
+
+```bash
+# On GitHub/GitLab, protect main branch:
+# Settings → Branches → Add rule
+# - Require pull request reviews
+# - Require status checks
+# - Prohibit force push
+# - Restrict who can push
+```
+
+## Recovery Checklist for Accidental Pushes
+
+### For Wrong Commits (Non-sensitive)
+
+- [ ] Determine if anyone pulled your changes
+- [ ] If no: `git reset` + `git push --force-with-lease`
+- [ ] If yes: Use `git revert` instead
+- [ ] Push fix
+- [ ] Verify with `git log`
+
+### For Sensitive Data
+
+- [ ] **IMMEDIATELY** invalidate/rotate credentials
+- [ ] Notify security team if needed
+- [ ] Use `git filter-repo` or BFG to remove from history
+- [ ] Force push to remote
+- [ ] Add to `.gitignore`
+- [ ] Setup `git-secrets` or pre-commit hooks
+- [ ] Notify team to re-clone if history rewritten
+- [ ] Document incident
+
+### For Wrong Branch
+
+- [ ] Create correct branch from current state
+- [ ] Reset wrong branch to previous state
+- [ ] Force push wrong branch
+- [ ] Push correct branch
+- [ ] Create PR from correct branch
+
+## Prevention Strategies
+
+### 1. Use Pre-commit Hooks
+
+```bash
+# Install pre-commit framework
+pip install pre-commit
+
+# Create .pre-commit-config.yaml
+cat > .pre-commit-config.yaml << 'EOF'
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0
+    hooks:
+      - id: check-added-large-files
+      - id: detect-private-key
+      - id: check-merge-conflict
+EOF
+
+# Install hooks
+pre-commit install
+```
+
+### 2. Use .gitignore Properly
+
+```bash
+# Create comprehensive .gitignore
+cat > .gitignore << 'EOF'
+# Credentials
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+secrets.yaml
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+EOF
+```
+
+### 3. Review Before Pushing
+
+```bash
+# Always check what you're about to push
+git log origin/main..HEAD
+
+# See the actual changes
+git diff origin/main..HEAD
+
+# Verify branch
+git branch --show-current
+```
+
+### 4. Use Branch Protection
+
+- Require pull requests for main branch
+- Require code reviews
+- Require status checks to pass
+- Disable force push to main
+
+## Quick Reference: Accidental Pushes
+
+**Just pushed, no one pulled yet:**
+```bash
+git reset --hard HEAD~1
+git push --force-with-lease origin main
+```
+
+**Pushed broken code (others pulled):**
+```bash
+git revert <commit-hash>
+git push origin main
+```
+
+**Pushed sensitive data:**
+```bash
+# 1. Rotate credentials FIRST!
+# 2. Remove from history
+git filter-repo --invert-paths --path sensitive-file
+git push --force --all origin
+# 3. Add to .gitignore
+```
+
+**Pushed to wrong branch:**
+```bash
+git branch correct-branch-name
+git reset --hard origin/main
+git push --force-with-lease origin main
+git checkout correct-branch-name
+git push origin correct-branch-name
+```
+
+---
+
 *Continue to Part 4 for Remote Repositories and Collaboration*

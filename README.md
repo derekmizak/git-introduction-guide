@@ -6,66 +6,70 @@ This is a comprehensive Git learning package based on your Cloud Platform Develo
 
 ---
 
-## 📦 What's Included
+## What's Included
 
-### **Main Materials**
+### **Main Learning Materials** (Read in Order)
 
-1. **COMPLETE-GIT-GUIDE-FULL.md** ⭐ **ALL-IN-ONE**
-   - Single comprehensive document with everything
-   - Many pages of Git knowledge
-   - Perfect for reading start-to-finish or reference
+**Part 1: COMPREHENSIVE-GIT-GUIDE-PART1.md** (60 pages)
+- Fundamentals: Getting Started, Git Areas, Working with Files, Viewing History
+- Perfect starting point for beginners
 
-2. **Individual Part Files** (Alternative to reading full guide)
-   - **COMPREHENSIVE-GIT-GUIDE-PART1.md** - Fundamentals (Getting Started, Git Areas, Working with Files)
-   - **COMPREHENSIVE-GIT-GUIDE-PART2.md** - Branching & Merging (Branches, HEAD, Merge Strategies, Conflicts)
-   - **COMPREHENSIVE-GIT-GUIDE-PART3.md** - Advanced Local Ops (Stashing, Reset/Revert, Reflog, Navigation)
-   - **COMPREHENSIVE-GIT-GUIDE-PART4.md** - Remote & Collaboration (Remotes, Push/Pull, PRs, Workflows, Best Practices)
+**Part 2: COMPREHENSIVE-GIT-GUIDE-PART2.md** (55 pages)
+- Branching & Merging: Branches, HEAD, Merge Strategies, Resolving Conflicts
+- Essential for team collaboration
+
+**Part 3: COMPREHENSIVE-GIT-GUIDE-PART3.md** ✨ (95 pages - RECENTLY UPDATED)
+- Advanced Local Ops: Stashing, Reset/Revert, Reflog, Diverged Branches, Recovery
+- Includes new sections on handling real-world scenarios
+
+**Part 4: COMPREHENSIVE-GIT-GUIDE-PART4.md** (50 pages)
+- Remote & Collaboration: Remotes, Push/Pull, PRs, Workflows, Best Practices
+- Complete guide to working with teams
 
 ### **Quick Reference Materials**
 
-3. **GIT-QUICK-START.md** (see below)
-   - Fast introduction for beginners
-   - Essential commands only
-   - Get started in 15 minutes
+**GIT-QUICK-START.md**
+- Fast introduction for beginners
+- Essential commands only
+- Get started in 15 minutes
 
-4. **GIT-CHEAT-SHEET.md** (see below)
-   - One-page command reference
-   - Quick lookup for common tasks
-   - Printable format
+**GIT-CHEAT-SHEET.md**
+- One-page command reference
+- Quick lookup for common tasks
+- Printable format
+
+### **Practice Materials** ✨ NEW
+
+**ADVANCED-GIT-EXERCISES.md**
+   - 10 comprehensive hands-on exercises
+   - Real-world scenarios and challenges
+   - Covers all advanced topics
+   - Includes answer keys and solutions
+   - Bonus exercises (Git hooks, worktrees, etc.)
 
 ---
 
 ## 🎯 How to Use This Package
 
-### Option 1: Complete Reading (Recommended for Students)
+### Option 1: Complete Learning Path (Recommended for Students)
 ```
-1. Read COMPLETE-GIT-GUIDE-FULL.md sequentially
-2. Do exercises in each section
+1. Read part files sequentially (Part 1 → Part 2 → Part 3 → Part 4)
+2. Complete ADVANCED-GIT-EXERCISES.md for hands-on practice
 3. Reference GIT-CHEAT-SHEET.md as needed
 ```
 
-### Option 2: Topic-Based Learning
-```
-1. Read part files in order:
-   - Part 1: Fundamentals
-   - Part 2: Branching
-   - Part 3: Advanced Local
-   - Part 4: Remote & Collaboration
-2. Practice after each part
-```
-
-### Option 3: Quick Start
+### Option 2: Quick Start
 ```
 1. Read GIT-QUICK-START.md first
 2. Practice with your project
-3. Dive into COMPLETE-GIT-GUIDE-FULL.md for details
+3. Dive into specific parts for detailed explanations
 ```
 
-### Option 4: Reference Lookup
+### Option 3: Reference Lookup
 ```
 1. Keep GIT-CHEAT-SHEET.md handy
-2. Use COMPLETE-GIT-GUIDE-FULL.md for detailed explanations
-3. Search for specific topics as needed
+2. Use part files for detailed explanations
+3. Search specific parts using table of contents
 ```
 
 ---
@@ -96,15 +100,18 @@ This is a comprehensive Git learning package based on your Cloud Platform Develo
 
 ---
 
-### Part 3: Advanced Local Operations (45 pages)
+### Part 3: Advanced Local Operations (95 pages) ✨ RECENTLY UPDATED
 **What You'll Learn:**
 - Stashing work temporarily
-- Resetting vs reverting changes
+- Resetting vs reverting changes (with detailed real-world scenarios)
 - Using git reflog as safety net
+- **NEW:** Handling diverged branches (fetch vs pull, merge vs rebase strategies)
+- **NEW:** Recovering from accidental pushes (sensitive data, broken code, wrong branch)
 - Navigating through history
 - Finding bugs with git bisect
+- **NEW:** Force push safely with --force-with-lease
 
-**Key Commands:** `git stash`, `git reset`, `git revert`, `git reflog`, `git bisect`
+**Key Commands:** `git stash`, `git reset`, `git revert`, `git reflog`, `git bisect`, `git fetch`, `git pull --rebase`, `git push --force-with-lease`, `git filter-repo`
 
 ---
 
@@ -161,9 +168,9 @@ This is a comprehensive Git learning package based on your Cloud Platform Develo
 
 ### For Reference
 1. Keep GIT-CHEAT-SHEET.md handy
-2. Use Table of Contents to find topics
-3. Search COMPLETE-GIT-GUIDE-FULL.md
-4. Bookmark common sections
+2. Use Table of Contents in each part to find topics
+3. Search the specific part file you need
+4. Use ADVANCED-GIT-EXERCISES.md for practice
 
 ---
 
@@ -228,16 +235,16 @@ Each section includes:
 ## 🔍 Finding Information
 
 ### By Topic
-Use the table of contents in COMPLETE-GIT-GUIDE-FULL.md
+Use the table of contents in each part file
 
 ### By Command
-Search for the command name (e.g., "git merge")
+Search for the command name in the relevant part (e.g., "git merge" in Part 2)
 
 ### By Problem
-Check Part 4, Section 22: Troubleshooting Guide
+Check Part 4: Troubleshooting Guide and Best Practices
 
 ### By Example
-Look for code blocks throughout the guide
+Look for code blocks throughout each part
 
 ---
 
@@ -294,11 +301,15 @@ After completing this guide, you will be able to:
 ✅ Use stashing for temporary work storage
 ✅ Recover from mistakes using reflog
 ✅ Navigate through project history
+✅ **NEW:** Handle diverged branches with confidence (merge vs rebase)
+✅ **NEW:** Recover from accidental pushes (including sensitive data)
+✅ **NEW:** Use force push safely with --force-with-lease
 ✅ Work with remote repositories
 ✅ Collaborate using pull requests
 ✅ Apply professional workflows
 ✅ Troubleshoot common Git problems
 ✅ Use Git confidently in team projects
+✅ **NEW:** Complete advanced hands-on exercises
 
 ---
 
@@ -340,8 +351,8 @@ Open GIT-CHEAT-SHEET.md
 ## 📞 Support
 
 ### If You're Stuck:
-1. Check Section 22: Troubleshooting Guide
-2. Search the full guide for your problem
+1. Check Part 4: Troubleshooting Guide and Best Practices
+2. Search the relevant part file for your problem
 3. Use `git status` to see current state
 4. Try `git reflog` if you think you lost something
 5. Remember: Git has safety nets!
@@ -349,16 +360,16 @@ Open GIT-CHEAT-SHEET.md
 ### Common Questions:
 
 **Q: I deleted something by mistake!**
-A: Check Section 13 (Git Reflog) - nothing is truly lost!
+A: Check Part 3, Section 13 (Git Reflog) - nothing is truly lost!
 
 **Q: I have merge conflicts, help!**
-A: See Section 10 (Resolving Conflicts) - step-by-step guide
+A: See Part 2, Section 10 (Resolving Conflicts) - step-by-step guide
 
 **Q: What command do I need?**
 A: Check GIT-CHEAT-SHEET.md for quick reference
 
 **Q: How do I...?**
-A: Search COMPLETE-GIT-GUIDE-FULL.md or check table of contents
+A: Search the relevant part file or check its table of contents
 
 ---
 
@@ -387,23 +398,26 @@ Git might seem complex at first, but with practice, it becomes second nature. Th
 ```
 git-learning-package/
 ├── README.md (this file)
-├── COMPLETE-GIT-GUIDE-FULL.md ⭐ (200+ pages - all content)
 ├── COMPREHENSIVE-GIT-GUIDE-PART1.md (60 pages - fundamentals)
 ├── COMPREHENSIVE-GIT-GUIDE-PART2.md (55 pages - branching)
-├── COMPREHENSIVE-GIT-GUIDE-PART3.md (45 pages - advanced)
+├── COMPREHENSIVE-GIT-GUIDE-PART3.md ✨ (95 pages - advanced + NEW sections)
 ├── COMPREHENSIVE-GIT-GUIDE-PART4.md (50 pages - remote/collab)
+├── ADVANCED-GIT-EXERCISES.md ✨ NEW (30 pages - 10 exercises)
 ├── GIT-QUICK-START.md (5 pages - fast intro)
 └── GIT-CHEAT-SHEET.md (2 pages - command reference)
 ```
+
+**Total: 260+ pages of comprehensive Git content!**
 
 ---
 
 ## ✨ Start Your Git Journey Today!
 
 Pick your starting point:
-- **Beginner**: Start with GIT-QUICK-START.md
-- **Learning**: Read COMPLETE-GIT-GUIDE-FULL.md
-- **Reference**: Use GIT-CHEAT-SHEET.md
+- **Complete Beginner**: Start with GIT-QUICK-START.md, then Part 1
+- **Learning Path**: Read Parts 1 → 2 → 3 → 4 sequentially
+- **Quick Reference**: Use GIT-CHEAT-SHEET.md
+- **Hands-On Practice**: Complete ADVANCED-GIT-EXERCISES.md
 - **Teaching**: Share this package with students
 
 **Happy Git-ting! 🚀**
