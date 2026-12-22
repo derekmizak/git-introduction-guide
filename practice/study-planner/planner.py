@@ -13,3 +13,7 @@ def total_hours(hours):
     if any(h < 0 for h in hours):
         raise ValueError("hours must not be negative")
     return sum(hours)
+
+
+def longest(h):
+    return max(h)
