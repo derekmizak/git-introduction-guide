@@ -3,7 +3,7 @@
 WEEKLY_GOAL = 15
 
 
-def remaining_hours(hours, goal=WEEKLY_GOAL):
+def hours_left(hours, goal=WEEKLY_GOAL):
     """Return how many hours are still missing to reach the goal."""
     return max(goal - total_hours(hours), 0)
 

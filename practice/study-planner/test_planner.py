@@ -15,10 +15,10 @@ class PlannerTest(unittest.TestCase):
             planner.total_hours([3, -2])
 
     def test_remaining(self):
-        self.assertEqual(planner.remaining_hours([4], goal=10), 6)
+        self.assertEqual(planner.hours_left([4], goal=10), 6)
 
     def test_remaining_is_never_negative(self):
-        self.assertEqual(planner.remaining_hours([12], goal=10), 0)
+        self.assertEqual(planner.hours_left([12], goal=10), 0)
 
 
 if __name__ == "__main__":
