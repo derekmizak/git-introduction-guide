@@ -27,7 +27,7 @@ git config user.name                           # View specific setting
 
 ### Creating Repositories
 ```bash
-git init                              # Initialize new repository
+git init -b main                      # Initialize new repository
 git clone <url>                       # Clone remote repository
 git clone <url> <directory>           # Clone into specific directory
 ```
@@ -87,11 +87,12 @@ git blame <file>                      # Show who changed each line
 git branch                            # List local branches
 git branch -a                         # List all branches (including remote)
 git branch -v                         # List with last commit
-git branch <n>                     # Create branch
-git checkout <n>                   # Switch to branch
-git checkout -b <n>                # Create and switch to branch
-git switch <n>                     # Switch branch (Git 2.23+)
-git switch -c <n>                  # Create and switch (Git 2.23+)
+git branch <name>                     # Create branch
+git switch <name>                     # Switch branch (Git 2.23+)
+git switch -c <name>                  # Create and switch (Git 2.23+)
+git switch --detach <commit>       # Go to a commit (detached HEAD)
+git checkout <name>                   # Switch to branch (older)
+git checkout -b <name>                # Create and switch (older)
 ```
 
 ### Merging & Rebasing
@@ -107,8 +108,8 @@ git rebase --abort                    # Cancel rebase
 
 ### Deleting Branches
 ```bash
-git branch -d <n>                  # Delete merged branch
-git branch -D <n>                  # Force delete branch
+git branch -d <name>                  # Delete merged branch
+git branch -D <name>                  # Force delete branch
 git push origin --delete <branch>     # Delete remote branch
 ```
 
@@ -120,20 +121,22 @@ git push origin --delete <branch>     # Delete remote branch
 ```bash
 git remote                            # List remotes
 git remote -v                         # List remotes with URLs
-git remote add <n> <url>           # Add remote
-git remote remove <n>              # Remove remote
+git remote add <name> <url>           # Add remote
+git remote remove <name>              # Remove remote
 git remote rename <old> <new>         # Rename remote
-git remote show <n>                # Show remote details
-git remote set-url <n> <url>       # Change remote URL
+git remote show <name>                # Show remote details
+git remote set-url <name> <url>       # Change remote URL
 ```
 
 ### Push, Pull, Fetch
 ```bash
 git fetch origin                      # Fetch from origin
 git fetch --all                       # Fetch from all remotes
-git pull                              # Fetch and merge
+git pull                              # Fetch and integrate
 git pull origin <branch>              # Pull specific branch
-git pull --rebase                     # Pull with rebase instead of merge
+git pull --no-rebase                  # Merge if branches diverged
+git pull --rebase                     # Rebase if branches diverged
+git pull --ff-only                    # Stop if branches diverged
 git push                              # Push to tracking branch
 git push origin <branch>              # Push to specific branch
 git push -u origin <branch>           # Push and set upstream
@@ -184,7 +187,7 @@ git commit --amend                    # Modify last commit
 ### Basic Stashing
 ```bash
 git stash                             # Stash changes
-git stash save "message"              # Stash with message
+git stash push -m "message"           # Stash with message
 git stash -u                          # Include untracked files
 git stash --include-untracked         # Same as above
 git stash -a                          # Include ignored files too
@@ -207,7 +210,7 @@ git stash pop stash@{1}               # Apply and remove specific
 git stash drop                        # Remove latest stash
 git stash drop stash@{1}              # Remove specific stash
 git stash clear                       # Remove all stashes
-git stash branch <n>               # Create branch from stash
+git stash branch <name>               # Create branch from stash
 ```
 
 ---
@@ -225,7 +228,7 @@ git tag <tagname> <commit>            # Tag specific commit
 ### Working with Tags
 ```bash
 git show <tagname>                    # Show tag details
-git checkout <tagname>                # Checkout tag
+git switch --detach <tagname>         # Checkout tag
 git push origin <tagname>             # Push specific tag
 git push --tags                       # Push all tags
 git tag -d <tagname>                  # Delete local tag
@@ -241,7 +244,7 @@ git push origin --delete <tagname>    # Delete remote tag
 git reflog                            # Show reflog
 git reflog show <branch>              # Show reflog for branch
 git reset --hard HEAD@{2}             # Reset to reflog entry
-git checkout HEAD@{1}                 # Checkout reflog entry
+git switch --detach HEAD@{1}          # Checkout reflog entry
 ```
 
 ### Cherry-Pick
@@ -261,6 +264,13 @@ git bisect good                       # Mark current as good
 git bisect bad                        # Mark current as bad
 git bisect reset                      # End bisect
 git bisect run <test-script>          # Automate bisect
+```
+
+### Worktrees
+```bash
+git worktree add -b <branch> <path> main  # Second working directory
+git worktree list                     # List worktrees
+git worktree remove <path>            # Remove (keeps the branch)
 ```
 
 ### Submodules
@@ -367,31 +377,31 @@ git check-ignore -v <file>            # Check if file is ignored
 
 ### Feature Branch Workflow
 ```bash
-git checkout main
+git switch main
 git pull origin main
-git checkout -b feature/new-feature
+git switch -c feature/new-feature
 # ... work ...
 git add .
 git commit -m "Add feature"
 git push origin feature/new-feature
 # Create pull request
 # After merge:
-git checkout main
+git switch main
 git pull origin main
 git branch -d feature/new-feature
 ```
 
 ### Hotfix Workflow
 ```bash
-git checkout main
+git switch main
 git pull origin main
-git checkout -b hotfix/critical-fix
+git switch -c hotfix/critical-fix
 # ... fix ...
 git add .
 git commit -m "Fix critical bug"
 git push origin hotfix/critical-fix
 # After merge:
-git checkout main
+git switch main
 git pull origin main
 git tag -a v1.0.1 -m "Hotfix release"
 git push --tags
@@ -416,7 +426,7 @@ git clean -fd
 
 ### Update Branch from Main
 ```bash
-git checkout feature
+git switch feature
 git merge main
 # or
 git rebase main
@@ -425,16 +435,31 @@ git rebase main
 ### Recover Deleted Branch
 ```bash
 git reflog
-git checkout -b <branch> <commit-hash>
+git switch -c <branch> <commit-hash>
 ```
 
 ### Sync Fork with Upstream
 ```bash
 git fetch upstream
-git checkout main
+git switch main
 git merge upstream/main
 git push origin main
 ```
+
+---
+
+## SECURITY CHECKS
+
+```bash
+git diff --staged                     # Read before every commit
+git check-ignore -v .env              # Is the file ignored, and by which rule?
+git log --all --oneline -S 'API_KEY'  # Find a text anywhere in history
+gitleaks git . --redact -v            # Scan the history for secrets
+gitleaks dir . --redact -v            # Scan the current files
+git log --show-signature -1           # Check a signature
+```
+
+**Leaked a secret?** Revoke it first. See Part 7, section 44.
 
 ---
 
@@ -446,7 +471,7 @@ git reset --hard                      # Loses uncommitted changes
 git push --force                      # Rewrites remote history
 git rebase                            # Changes commit hashes
 git commit --amend                    # Changes last commit
-git filter-branch                     # Rewrites entire history
+git filter-repo                       # Rewrites entire history (separate install)
 ```
 
 **Never use these on shared/public branches!**
@@ -507,17 +532,16 @@ Up Arrow    Previous command
 
 ## REMEMBER
 
-✅ **Commit often** - Small, focused commits
-✅ **Pull before push** - Stay synchronized
-✅ **Use branches** - Keep main stable
-✅ **Write good messages** - Future you will thank you
-✅ **Don't panic** - Git has safety nets (reflog!)
+- **Commit often** - Small, focused commits
+- **Pull before push** - Stay synchronized
+- **Use branches** - Keep main stable
+- **Write good messages** - Future you will thank you
+- **Don't panic** - Git has safety nets (reflog!)
 
-❌ **Never force push** to shared branches
-❌ **Never commit** secrets/passwords
-❌ **Never rewrite** pushed history
+- **Never force push** to shared branches
+- **Never commit** secrets/passwords
+- **Never rewrite** pushed history
 
 ---
 
-*This cheat sheet covers 95% of Git commands you'll ever need!*
-*For detailed explanations, see COMPLETE-GIT-GUIDE-FULL.md*
+*For detailed explanations, see Parts 1 to 7, listed in the [README](README.md#course-materials)*

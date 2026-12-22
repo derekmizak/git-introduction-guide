@@ -1,9 +1,22 @@
 # Complete Git Guide for Students - PART 3
-## Advanced Local Operations and Remote Collaboration
+## Undoing Changes and Recovery
 
 ---
 
-# PART 3: ADVANCED OPERATIONS
+# PART 3: UNDOING CHANGES AND RECOVERY
+
+**Before you start:** complete Parts 1 and 2. Sections 15 and 16 use remotes, so read sections 17 to 19 of [Part 4](4-GUIDE-REMOTES-AND-COLLABORATION.md) first.
+
+## Learning Outcomes
+
+After completing this part you will be able to:
+
+- **LO3.1** Set work aside with `git stash` and restore it safely.
+- **LO3.2** Choose between `restore`, `reset` and `revert`, and justify the choice.
+- **LO3.3** Recover commits and branches with the reflog, and state what cannot be recovered.
+- **LO3.4** Address any commit with relative references and ranges.
+- **LO3.5** Locate the commit that introduced a fault with `git bisect`.
+- **LO3.6** Reconcile diverged branches and correct an accidental push.
 
 ---
 
@@ -76,22 +89,22 @@ git stash clear
 
 ```bash
 # Working on feature
-git checkout feature-login
+git switch feature-login
 echo "login code" > login.js
 git add login.js
 
 # Urgent bug needs fixing!
 # Stash current work
-git stash save "WIP: Login feature"
+git stash push -m "WIP: Login feature"
 
 # Switch to main and fix bug
-git checkout main
+git switch main
 echo "bug fix" > bugfix.js
 git add bugfix.js
 git commit -m "Fix critical bug"
 
 # Return to feature work
-git checkout feature-login
+git switch feature-login
 
 # Restore stashed changes
 git stash pop
@@ -128,15 +141,17 @@ git stash --all
 
 ### Stash Only Staged Changes
 ```bash
-# Stash only staged changes, keep unstaged
+# Stash only staged changes, keep unstaged (Git 2.35+)
 git stash --staged
 ```
 
-### Stash Only Unstaged Changes
+### Stash and Keep Staged Changes in Place
 ```bash
-# Stash unstaged, keep staged
+# Stash everything, but leave staged changes in the working directory
 git stash --keep-index
 ```
+
+**Note:** The stash still contains the staged changes as well as the unstaged ones. The option is useful for testing exactly what you are about to commit.
 
 ### Create Branch from Stash
 ```bash
@@ -160,9 +175,10 @@ git stash show -p
 git stash show stash@{1} -p
 ```
 
-### Interactive Stash Application
+### Restore the Staged State
 ```bash
-# Apply parts of stash interactively
+# Also restore which changes were staged
+# (without --index, modified files come back unstaged)
 git stash apply --index
 ```
 
@@ -197,13 +213,13 @@ vim code.js  # Make changes
 git stash
 
 # Switch branch
-git checkout main
+git switch main
 
 # Do work on main
 # ...
 
 # Return to feature
-git checkout feature
+git switch feature
 git stash pop
 ```
 
@@ -233,13 +249,13 @@ git stash pop
 
 ## Best Practices
 
-✅ **DO:**
+**DO:**
 - Use descriptive messages
 - Apply stash soon (don't accumulate many)
 - Use `pop` to apply and remove
 - Review stash contents before applying
 
-❌ **DON'T:**
+**DON'T:**
 - Let stashes accumulate
 - Forget what's in stashes
 - Use as alternative to committing
@@ -257,8 +273,8 @@ Both `git reset` and `git revert` help you undo changes in Git, but they work in
 
 | Command | What it does | Safe for shared branches? | Preserves history? | When to use |
 |---------|--------------|---------------------------|-------------------|-------------|
-| `git reset` | Moves HEAD pointer backward, rewrites history | ❌ No | ❌ No | Local commits only |
-| `git revert` | Creates new commit that undoes changes | ✅ Yes | ✅ Yes | Pushed/shared commits |
+| `git reset` | Moves HEAD pointer backward, rewrites history | No | No | Local commits only |
+| `git revert` | Creates new commit that undoes changes | Yes | Yes | Pushed/shared commits |
 
 ### The Key Difference
 
@@ -297,7 +313,7 @@ When you push commits, other developers may have based their work on them. Using
 2. Teammate pulls and creates commit D based on C
 3. You reset to B (removing C)
 4. Teammate tries to push - Git shows confusing conflicts
-5. Team's history is now broken 😱
+5. Team's history is now broken
 
 **Solution:** Use `git revert` instead, which safely adds new commits without breaking anyone's work.
 
@@ -420,7 +436,7 @@ git reset --hard HEAD
 
 **Never reset commits that have been pushed to shared branches!**
 
-❌ **Bad:**
+**Bad:**
 ```bash
 git push
 # Later...
@@ -428,7 +444,7 @@ git reset --hard HEAD~1  # Removes pushed commit
 git push # Will fail!
 ```
 
-✅ **Good:**
+**Good:**
 ```bash
 git reset --hard HEAD~1  # Only on local commits
 ```
@@ -500,14 +516,14 @@ git log --oneline
 
 **Example 3: Revert Multiple Commits**
 ```bash
-# Revert last 3 commits
-git revert HEAD~2..HEAD
+# Revert last 3 commits (the start of the range is excluded)
+git revert HEAD~3..HEAD
 
-# Or one at a time
-git revert HEAD
-git revert HEAD~1
-git revert HEAD~2
+# Or list them, newest first, in ONE command
+git revert HEAD HEAD~1 HEAD~2
 ```
+
+**Note:** Do not run `git revert HEAD`, then `git revert HEAD~1`, as separate commands. Each revert adds a commit, so `HEAD~1` no longer means the commit you intended.
 
 **Example 4: Revert Merge Commit**
 ```bash
@@ -520,16 +536,16 @@ git revert -m 1 merge-commit-hash
 ## Reset vs Revert: When to Use What
 
 ### Use Reset When:
-- ✅ Working on local commits
-- ✅ Commits not pushed yet
-- ✅ Want to clean up local history
-- ✅ Need to uncommit changes
+- Working on local commits
+- Commits not pushed yet
+- Want to clean up local history
+- Need to uncommit changes
 
 ### Use Revert When:
-- ✅ Commits already pushed
-- ✅ Working on shared branch
-- ✅ Want to preserve history
-- ✅ Need audit trail of changes
+- Commits already pushed
+- Working on shared branch
+- Want to preserve history
+- Need audit trail of changes
 
 ## Recovering from Mistakes
 
@@ -590,7 +606,7 @@ Many students confuse `git reflog` with `git log`. While both show commit inform
 | **Purpose** | View project history | Track your actions |
 | **Scope** | Everyone's commits | Only your actions |
 | **Includes** | Every commit in the branch | Only commits you interacted with |
-| **Pushed to remote?** | ✅ Yes (commits are shared) | ❌ No (local only) |
+| **Pushed to remote?** | Yes (commits are shared) | No (local only) |
 
 ### Real Example
 
@@ -629,16 +645,16 @@ Commit `1188833` exists in `git log` but NOT in your reflog because:
 ### When to Use Each
 
 **Use `git log` when:**
-- ✅ Viewing project history
-- ✅ Finding who made what changes
-- ✅ Reviewing all commits in a branch
-- ✅ Understanding the project timeline
+- Viewing project history
+- Finding who made what changes
+- Reviewing all commits in a branch
+- Understanding the project timeline
 
 **Use `git reflog` when:**
-- ✅ You made a mistake (reset too far, deleted branch, etc.)
-- ✅ Need to recover "lost" commits
-- ✅ Want to see your recent actions
-- ✅ Debugging what you did locally
+- You made a mistake (reset too far, deleted branch, etc.)
+- Need to recover "lost" commits
+- Want to see your recent actions
+- Debugging what you did locally
 
 ### Complete Comparison Example
 
@@ -652,7 +668,7 @@ git reflog
 # Shows: Only HEAD movements you performed
 
 # Example: After you checkout an old commit
-git checkout 1188833
+git switch --detach 1188833
 
 # Now reflog updates!
 git reflog
@@ -791,7 +807,7 @@ git reflog
 git branch feature-login abc1234
 
 # Or checkout and recreate in one step
-git checkout -b feature-login abc1234
+git switch -c feature-login abc1234
 
 # Your branch is back with all commits intact!
 git log feature-login --oneline
@@ -819,14 +835,16 @@ git rebase main
 git reflog
 
 # Look for the rebase entry:
-# abc1234 HEAD@{0}: rebase finished: refs/heads/feature onto main
-# def5678 HEAD@{5}: rebase: starting
-# ghi9012 HEAD@{6}: commit: Last commit before rebase ← Go back here!
+# abc1234 HEAD@{0}: rebase (finish): returning to refs/heads/feature
+# abc1234 HEAD@{1}: rebase (pick): Your last commit
+# ...
+# def5678 HEAD@{5}: rebase (start): checkout main
+# fed9012 HEAD@{6}: commit: Last commit before rebase ← Go back here!
 
 # Reset to before rebase started
 git reset --hard HEAD@{6}
 # or
-git reset --hard ghi9012
+git reset --hard fed9012
 
 # Branch is now exactly as it was before the rebase
 # You can try again or take a different approach
@@ -903,7 +921,7 @@ git reset --hard HEAD@{"2024-01-15 14:30:00"}
 ```
 
 **How it works:**
-Git looks through your reflog timestamps and finds the entry closest to the time you specified. This is incredibly useful when you remember "when" but not "which commit."
+Git looks through your reflog timestamps and finds where HEAD pointed at the time you specified. If the reflog does not go back that far, Git warns you and uses the oldest entry. `git reset --hard` also discards uncommitted changes, so inspect the target with `git show` first. This is incredibly useful when you remember "when" but not "which commit."
 
 **Example use case:**
 ```bash
@@ -972,13 +990,13 @@ git diff HEAD@{5} HEAD@{0}
 
 ## Reflog Best Practices
 
-✅ **DO:**
+**DO:**
 - Check reflog before panicking
 - Use for recovery operations
 - Reference by time when appropriate
 - Keep reflog for safety
 
-❌ **DON'T:**
+**DON'T:**
 - Rely on it forever (it expires)
 - Use as replacement for backups
 - Expect it to be pushed to remote
@@ -996,19 +1014,23 @@ As powerful as reflog is, it has limitations. Understanding what reflog *cannot*
 vim myfile.txt  # Added new code
 
 # Then discarded them
-git checkout -- myfile.txt  # Changes are GONE forever
+git restore myfile.txt  # Changes are GONE forever
 
 # Reflog can't help because there was no commit
 git reflog  # Won't show uncommitted work
 ```
 
-**2. Stashes that were cleared**
+**2. Stashes that were dropped or cleared**
 ```bash
 git stash  # Save changes
 git stash clear  # Delete all stashes
 
-# Reflog doesn't track stash operations
-# Those changes are lost
+# The stash list is itself a reflog (of refs/stash), and clearing deletes it.
+# The commits remain until garbage collection, so you may still find them:
+git fsck --no-reflogs --unreachable | grep commit
+
+# Inspect a candidate, then restore it
+git stash apply <commit-hash>
 ```
 
 **3. Changes never tracked by Git**
@@ -1028,7 +1050,7 @@ rm newfile.txt
 rm important-file.txt
 
 # If it was committed, you can recover from commit history
-git checkout HEAD -- important-file.txt
+git restore important-file.txt
 
 # But if it wasn't committed, it's gone
 ```
@@ -1059,10 +1081,10 @@ git commit -m "WIP: Working on feature"
 - Local only (not pushed to remotes)
 
 **When to use it:**
-- ✅ After accidentally resetting too far
-- ✅ After deleting a branch by mistake
-- ✅ After a rebase or merge goes wrong
-- ✅ When you need to undo any Git operation
+- After accidentally resetting too far
+- After deleting a branch by mistake
+- After a rebase or merge goes wrong
+- When you need to undo any Git operation
 
 **How to use it:**
 ```bash
@@ -1157,7 +1179,8 @@ git diff main..feature
 # Commits in either branch but not both
 git log branch-A...branch-B
 
-# Symmetric difference
+# With git diff, three dots mean something different:
+# changes on feature since its common ancestor with main
 git diff main...feature
 ```
 
@@ -1166,13 +1189,13 @@ git diff main...feature
 ### Checkout Specific Commit
 ```bash
 # Go to specific commit
-git checkout abc1234
+git switch --detach abc1234
 
 # Go back 3 commits
-git checkout HEAD~3
+git switch --detach HEAD~3
 
 # Return to branch
-git checkout main
+git switch main
 ```
 
 ### Show Commit Details
@@ -1337,13 +1360,13 @@ git diff HEAD~3:file.txt HEAD:file.txt
 # See who last modified each line
 git blame file.txt
 
-# With line numbers
+# Only lines 10 to 20
 git blame -L 10,20 file.txt
 
 # Ignore whitespace changes
 git blame -w file.txt
 
-# Show original commit for each line
+# Detect lines moved or copied from other files
 git blame -C file.txt
 ```
 
@@ -1367,11 +1390,11 @@ git show abc1234 --format="%an %ae"
 ./test.sh  # Fails
 
 # Worked at v2.0
-git checkout v2.0
+git switch --detach v2.0
 ./test.sh  # Passes
 
 # Use bisect
-git checkout main
+git switch main
 git bisect start
 git bisect bad
 git bisect good v2.0
@@ -1435,11 +1458,13 @@ git log main
 ### Git Pull
 
 `git pull` is actually two commands in one:
-```bash
+```
 git pull = git fetch + git merge
 ```
 
 It downloads remote changes AND merges them into your current branch.
+
+**Note:** If the branches have diverged, Git 2.33+ refuses to guess. A plain `git pull` stops with "Need to specify how to reconcile divergent branches" until you pass `--no-rebase`, `--rebase` or `--ff-only`, or configure a default (see Setting Default Pull Strategy below).
 
 ```bash
 # Pull latest changes
@@ -1468,13 +1493,10 @@ hint: its remote counterpart. Integrate the remote changes before pushing again.
 
 ## Solution 1: Git Pull (Merge Strategy)
 
-The default and safest approach creates a merge commit.
+The safest approach creates a merge commit.
 
 ```bash
-# Pull with merge (default behavior)
-git pull origin main
-
-# Or explicitly specify merge
+# Pull with merge
 git pull --no-rebase origin main
 ```
 
@@ -1485,15 +1507,15 @@ Remote: A → B → C → D
 Local:  A → B → C → E
 
 After pull:
-Both:   A → B → C → D → E → M (merge commit)
-                    ↓   ↓   ↑
-                    └───┘ merge
+Local:  A → B → C → E → M (merge commit)
+                 ↘     ↗
+                    D
 ```
 
 **Complete example:**
 ```bash
 # You're working on main
-git checkout main
+git switch main
 
 # Make some commits
 echo "feature code" > feature.js
@@ -1505,7 +1527,7 @@ git push origin main
 # ERROR: rejected! (branch diverged)
 
 # Solution: Pull with merge
-git pull origin main
+git pull --no-rebase origin main
 
 # Git opens editor for merge commit message
 # Default: "Merge branch 'main' of https://github.com/..."
@@ -1517,14 +1539,14 @@ git push origin main
 ```
 
 **Pros:**
-- ✅ Preserves exact history
-- ✅ Shows when integration happened
-- ✅ Safe - easy to understand what happened
+- Preserves exact history
+- Shows when integration happened
+- Safe - easy to understand what happened
 
 **Cons:**
-- ❌ Creates extra merge commits
-- ❌ History can get cluttered with merges
-- ❌ Graph looks more complex
+- Creates extra merge commits
+- History can get cluttered with merges
+- Graph looks more complex
 
 ## Solution 2: Git Pull --rebase (Rebase Strategy)
 
@@ -1549,7 +1571,7 @@ Both:   A → B → C → D → E'
 **Complete example:**
 ```bash
 # You're working on main
-git checkout main
+git switch main
 
 # Make commits
 echo "new feature" > file.js
@@ -1575,14 +1597,14 @@ git push origin main
 ```
 
 **Pros:**
-- ✅ Clean, linear history
-- ✅ No merge commits
-- ✅ Easier to read history
+- Clean, linear history
+- No merge commits
+- Easier to read history
 
 **Cons:**
-- ❌ Rewrites commit history
-- ❌ Can be confusing for beginners
-- ❌ Conflict resolution can be trickier
+- Rewrites commit history
+- Can be confusing for beginners
+- Conflict resolution can be trickier
 
 ## Git Fetch + Manual Integration
 
@@ -1651,7 +1673,7 @@ Whether you use merge or rebase, conflicts can occur.
 
 ```bash
 # Pull with merge
-git pull origin main
+git pull --no-rebase origin main
 
 # Conflict occurs!
 # Auto-merging file.txt
@@ -1716,24 +1738,24 @@ git push origin main
 ## When to Use Merge vs Rebase
 
 ### Use Merge When:
-- ✅ Working on shared/public branches
-- ✅ You want to preserve exact history
-- ✅ Multiple people collaborate on same branch
-- ✅ You want to see when integration happened
-- ✅ You're less experienced with Git
+- Working on shared/public branches
+- You want to preserve exact history
+- Multiple people collaborate on same branch
+- You want to see when integration happened
+- You're less experienced with Git
 
 ### Use Rebase When:
-- ✅ Working on feature branches
-- ✅ You want clean, linear history
-- ✅ Commits haven't been pushed yet (local only)
-- ✅ You're comfortable with rebase concepts
-- ✅ You want to maintain a tidy history
+- Working on feature branches
+- You want clean, linear history
+- Commits haven't been pushed yet (local only)
+- You're comfortable with rebase concepts
+- You want to maintain a tidy history
 
 ### Best Practice Workflow
 
 **For main/shared branches: Use merge**
 ```bash
-git pull origin main  # Default merge strategy
+git pull --no-rebase origin main
 ```
 
 **For feature branches: Use rebase**
@@ -1746,7 +1768,7 @@ git pull --rebase origin main  # Keep feature commits on top
 You can configure Git to always use your preferred strategy:
 
 ```bash
-# Set merge as default (Git's default)
+# Set merge as default
 git config pull.rebase false
 
 # Set rebase as default
@@ -1777,11 +1799,11 @@ git pull --no-rebase origin main
 
 ```bash
 # Start your day - get latest changes
-git checkout main
+git switch main
 git pull origin main
 
 # Create feature branch
-git checkout -b feature-new-login
+git switch -c feature-new-login
 
 # Work on feature
 echo "login code" > login.js
@@ -1810,9 +1832,10 @@ git push origin feature-new-login
 # You and teammate both work on 'feature' branch
 
 # You make changes
-git checkout feature
+git switch feature
 echo "code" > file1.js
-git commit -am "Add feature part 1"
+git add file1.js  # commit -a does not include new files
+git commit -m "Add feature part 1"
 
 # Teammate pushes their changes first
 # You try to push
@@ -1877,7 +1900,7 @@ git status
 
 **Resolve with merge:**
 ```bash
-git pull origin main
+git pull --no-rebase origin main
 # or
 git merge origin/main
 ```
@@ -1928,16 +1951,16 @@ You just pushed a commit and immediately realized it contains a mistake. No one 
 You can safely rewrite history if you're quick!
 
 ```bash
-# Fix your local branch
-git reset --hard HEAD~1  # Remove last commit
+# Option 1: Remove the last commit
+git reset --hard HEAD~1
 
-# Or amend the commit
+# Option 2: Amend it instead
 echo "fixed" > file.txt
 git add file.txt
 git commit --amend -m "Fixed commit"
 
-# Force push (overwrites remote)
-git push --force origin main
+# Then force push (overwrites remote, but only if nobody else has pushed)
+git push --force-with-lease origin main
 
 # ⚠️ Warning: Only do this if no one pulled your changes!
 ```
@@ -1955,22 +1978,22 @@ git push origin main
 git commit --amend -m "Added feature"  # Fixed!
 
 # Force push
-git push --force origin main
+git push --force-with-lease origin main
 
 # Success - history rewritten
 ```
 
 **When this is safe:**
-- ✅ You just pushed (within seconds/minutes)
-- ✅ No one else is working on this branch
-- ✅ It's your personal branch/fork
-- ✅ You're certain no one pulled yet
+- You just pushed (within seconds/minutes)
+- No one else is working on this branch
+- It's your personal branch/fork
+- You're certain no one pulled yet
 
 **When this is dangerous:**
-- ❌ Others are collaborating on the branch
-- ❌ It's a shared branch like main
-- ❌ Time has passed since push
-- ❌ In a team environment
+- Others are collaborating on the branch
+- It's a shared branch like main
+- Time has passed since push
+- In a team environment
 
 ## Scenario 2: "I Pushed Broken Code"
 
@@ -2016,10 +2039,10 @@ git push origin main
 ```
 
 **Why revert is better than reset here:**
-- ✅ Doesn't rewrite history
-- ✅ Safe for shared branches
-- ✅ Others can pull without problems
-- ✅ Audit trail preserved
+- Doesn't rewrite history
+- Safe for shared branches
+- Others can pull without problems
+- Audit trail preserved
 
 ## Scenario 3: "I Pushed Sensitive Data!"
 
@@ -2050,26 +2073,44 @@ This is serious! You need to:
 
 ### Step 2: Remove from Git History
 
+**Is this step necessary?** GitHub's guidance is that once a secret has been revoked or rotated, you generally do not need to rewrite history, because rewriting disrupts everyone who uses the repository. Rewrite when the data cannot be revoked, such as personal data. See also [section 44](7-GUIDE-SECURITY-BEST-PRACTICES.md#44-responding-to-a-leak).
+
 **Option A: Using git filter-repo (recommended)**
 
 ```bash
-# Install git-filter-repo
-# pip install git-filter-repo
+# Install git-filter-repo in a virtual environment.
+# Run only the "source" line for your system.
+python3 -m venv ~/git-course-tools
+source ~/git-course-tools/bin/activate        # macOS
+source ~/git-course-tools/Scripts/activate    # Windows (Git Bash)
+python -m pip install git-filter-repo
 
-# Remove specific file from all history
+# Work in a fresh clone (git filter-repo refuses to run elsewhere).
+# If you clone from a local path, add --no-local.
+git clone <repository_url> repo-clean
+cd repo-clean
+
+# Either: remove a specific file from all history
 git filter-repo --invert-paths --path secrets.txt
 
-# Remove pattern from all files
-git filter-repo --replace-text <(echo "PASSWORD=secret123==>PASSWORD=REMOVED")
+# Or: replace a string in all files
+echo "PASSWORD=secret123==>PASSWORD=REMOVED" > ../replacements.txt
+git filter-repo --replace-text ../replacements.txt
 
-# Force push
+# git filter-repo removes the 'origin' remote as a safety measure, so add it back
+git remote add origin <repository_url>
+
+# Force push all branches and tags
 git push --force --all origin
+git push --force --tags origin
 ```
+
+**Note:** The hosting service may still hold the old commits, for example in pull requests, forks and cached pages. Ask its support team to purge them.
 
 **Option B: Using BFG Repo-Cleaner**
 
 ```bash
-# Download BFG: https://rtyley.github.io/bfg-repo-cleaner/
+# Requires Java. Download BFG: https://rtyley.github.io/bfg-repo-cleaner/
 
 # Remove file from history
 java -jar bfg.jar --delete-files secrets.txt
@@ -2086,13 +2127,13 @@ git push --force --all origin
 
 ```bash
 # Create new branch without sensitive commit
-git checkout -b clean-history <commit-before-sensitive-data>
+git switch -c clean-history <commit-before-sensitive-data>
 
 # Cherry-pick good commits
 git cherry-pick <commit-hash>
 
-# Force push new history
-git push --force origin main
+# Replace main on the remote with the new history
+git push --force origin clean-history:main
 
 # Tell team to re-clone repository
 ```
@@ -2110,11 +2151,9 @@ echo "credentials.json" >> .gitignore
 git add .gitignore
 git commit -m "Add sensitive files to gitignore"
 
-# Use git-secrets to prevent commits with secrets
-# https://github.com/awslabs/git-secrets
-git secrets --install
-git secrets --register-aws
 ```
+
+Then install the shared Gitleaks hook from [section 43](7-GUIDE-SECURITY-BEST-PRACTICES.md#43-finding-secrets-with-tools). It works on Windows and macOS.
 
 **Complete example:**
 ```bash
@@ -2128,22 +2167,26 @@ git push origin main
 # STEP 1: Immediately rotate API keys
 # (Do this in your API dashboard)
 
-# STEP 2: Remove from Git history
+# STEP 2: Remove from Git history, in a fresh clone
+cd ..
+git clone <repository_url> repo-clean
+cd repo-clean
 git filter-repo --invert-paths --path .env
+git remote add origin <repository_url>
 
 # STEP 3: Add to gitignore
 echo ".env" >> .gitignore
 git add .gitignore
 git commit -m "Add .env to gitignore"
 
-# STEP 4: Force push
-git push --force origin main
+# STEP 4: Force push all branches and tags
+git push --force --all origin
+git push --force --tags origin
 
 # STEP 5: Notify team
 # "I rewrote history - please re-clone the repository"
 
-# STEP 6: Setup prevention
-git secrets --install
+# STEP 6: Set up prevention: the Gitleaks hook from Part 7, section 43
 ```
 
 ## Scenario 4: "I Pushed to Wrong Branch"
@@ -2159,28 +2202,29 @@ Move commits to correct branch and clean up main.
 git log --oneline
 # abc1234 Feature commit 3
 # def5678 Feature commit 2
-# ghi9012 Feature commit 1
+# fed9012 Feature commit 1
 
-# Create/checkout feature branch
+# Save the commits on a new branch (you stay on main)
 git branch feature-new
-# Or: git checkout -b feature-new
 
-# Reset main to before your commits
-git checkout main
-git reset --hard origin/main
+# Move main back by the number of misplaced commits (here 3).
+# Do NOT reset to origin/main: after your push it contains them too.
+git reset --hard HEAD~3
 
-# Force push main
-git push --force origin main
+# Update the remote (only if nobody has pulled)
+git push --force-with-lease origin main
 
 # Push feature branch
-git checkout feature-new
+git switch feature-new
 git push origin feature-new
 ```
+
+**If others may have pulled, or main is protected:** do not rewrite `main`. After creating the feature branch, undo the commits with `git revert HEAD~3..HEAD` and push normally. Before merging the feature branch later, revert those revert commits; otherwise Git considers the work already merged and leaves it out.
 
 **Complete example:**
 ```bash
 # You're working, thinking you're on feature branch
-git checkout main  # Oops, you're actually on main!
+git switch main    # Oops, you're actually on main!
 
 # Make commits
 git commit -m "Feature work 1"
@@ -2193,14 +2237,14 @@ git push origin main  # Wrong branch!
 # Save commits to new branch
 git branch feature-actual-name
 
-# Reset main
-git reset --hard origin/main
+# Move main back by the 2 misplaced commits
+git reset --hard HEAD~2
 
-# Force push main
-git push --force origin main
+# Update the remote (only if nobody has pulled)
+git push --force-with-lease origin main
 
 # Switch to feature branch
-git checkout feature-actual-name
+git switch feature-actual-name
 
 # Push feature
 git push origin feature-actual-name
@@ -2236,11 +2280,11 @@ git rebase -i HEAD~3
 git push --force-with-lease origin main
 
 # If someone else pushed in meantime:
+# ! [rejected] main -> main (stale info)
 # error: failed to push some refs
-# Tip: Someone pushed to 'main' since you last fetched
 
 # If no one pushed:
-# Successfully force-pushed
+# + abc1234...def5678 main -> main (forced update)
 ```
 
 ### Protected Branches
@@ -2249,7 +2293,7 @@ Configure repository to protect important branches:
 
 ```bash
 # On GitHub/GitLab, protect main branch:
-# Settings → Branches → Add rule
+# Settings → Rules → Rulesets (see Part 5, section 33)
 # - Require pull request reviews
 # - Require status checks
 # - Prohibit force push
@@ -2273,7 +2317,7 @@ Configure repository to protect important branches:
 - [ ] Use `git filter-repo` or BFG to remove from history
 - [ ] Force push to remote
 - [ ] Add to `.gitignore`
-- [ ] Setup `git-secrets` or pre-commit hooks
+- [ ] Set up a secret-scanning hook (Part 7, section 43)
 - [ ] Notify team to re-clone if history rewritten
 - [ ] Document incident
 
@@ -2290,14 +2334,18 @@ Configure repository to protect important branches:
 ### 1. Use Pre-commit Hooks
 
 ```bash
-# Install pre-commit framework
-pip install pre-commit
+# Install pre-commit framework in a virtual environment.
+# Run only the "source" line for your system.
+python3 -m venv ~/git-course-tools
+source ~/git-course-tools/bin/activate        # macOS
+source ~/git-course-tools/Scripts/activate    # Windows (Git Bash)
+python -m pip install pre-commit
 
 # Create .pre-commit-config.yaml
 cat > .pre-commit-config.yaml << 'EOF'
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.4.0
+    rev: v6.0.0  # Check for newer releases: pre-commit autoupdate
     hooks:
       - id: check-added-large-files
       - id: detect-private-key
@@ -2316,6 +2364,7 @@ cat > .gitignore << 'EOF'
 # Credentials
 .env
 .env.*
+!.env.example
 *.key
 *.pem
 credentials.json
@@ -2369,21 +2418,179 @@ git push origin main
 **Pushed sensitive data:**
 ```bash
 # 1. Rotate credentials FIRST!
-# 2. Remove from history
+# 2. Remove from history, in a fresh clone
+git clone <repository_url> repo-clean
+cd repo-clean
 git filter-repo --invert-paths --path sensitive-file
+git remote add origin <repository_url>
 git push --force --all origin
+git push --force --tags origin
 # 3. Add to .gitignore
 ```
 
 **Pushed to wrong branch:**
 ```bash
 git branch correct-branch-name
-git reset --hard origin/main
+git reset --hard HEAD~N  # N = number of misplaced commits
 git push --force-with-lease origin main
-git checkout correct-branch-name
+git switch correct-branch-name
 git push origin correct-branch-name
 ```
 
 ---
 
-*Continue to Part 4 for Remote Repositories and Collaboration*
+# Lab 3: Undo Clinic (60 min)
+
+**Outcomes:** LO3.1 to LO3.3. Each task describes a mistake. Decide which command fits **before** you type anything.
+
+### Setup
+
+```bash
+git init -b main lab3
+cd lab3
+echo "one" > app.txt
+git add app.txt
+git commit -m "Add app"
+echo "two" >> app.txt
+git commit -am "Add second line"
+git tag published               # Everything up to here has been shared
+```
+
+### Task 1
+
+```bash
+echo "secret plan" > plan.txt
+echo "three" >> app.txt
+git add .
+```
+
+You wanted to stage only `app.txt`. Correct the staging area without losing either file, then commit `app.txt`.
+
+### Task 2
+
+You notice that the commit from Task 1 belongs together with another line, `four`. Undo the commit but keep its change, add the line, and commit both together.
+
+### Task 3
+
+The **published** commit "Add second line" was wrong. Undo it in a way that is safe for your colleagues. Expect a conflict, because later work touches neighbouring lines.
+
+### Task 4
+
+```bash
+git switch -c idea
+echo "brilliant" > idea.txt
+git add idea.txt
+git commit -m "Record brilliant idea"
+git switch main
+git branch -D idea
+```
+
+Restore the branch without using the ID printed by the last command.
+
+### Task 5
+
+```bash
+echo "half-finished" >> app.txt
+```
+
+You must return to a clean state for five minutes. Put the change aside, including the untracked `plan.txt`, and bring both back.
+
+<details>
+<summary>Solutions</summary>
+
+**Task 1**
+
+```bash
+git restore --staged plan.txt
+git status --short              # M  app.txt and ?? plan.txt
+git commit -m "Add third line"
+```
+
+`git restore --staged` changes only the index. `git restore plan.txt` or `git reset --hard` would be wrong, because they affect your files.
+
+**Task 2**
+
+```bash
+git reset --soft HEAD~1
+echo "four" >> app.txt
+git add app.txt
+git commit -m "Add third and fourth line"
+```
+
+Rewriting is acceptable because this commit comes after `published` and nobody else has it. `git commit --amend` is a good alternative.
+
+**Task 3**
+
+```bash
+git revert --no-edit published  # CONFLICT in app.txt
+printf 'one\nthree\nfour\n' > app.txt
+git add app.txt
+git revert --continue --no-edit
+git log --oneline
+```
+
+The published commit stays in history, and a new commit removes its effect. `git reset` would remove a commit that others have. The conflict arises because Git cannot separate line `two` from the lines added directly below it.
+
+**Task 4**
+
+```bash
+git reflog
+git branch idea "$(git log -g --format=%h --grep='Record brilliant idea' -1)"
+git log --oneline -1 idea
+```
+
+`git log -g` searches the reflog. Reading the ID from `git reflog` and running `git branch idea <id>` is equally good.
+
+**Task 5**
+
+```bash
+git stash push --include-untracked -m "Half-finished work"
+git status --short              # Prints nothing
+git stash pop
+git status --short              #  M app.txt and ?? plan.txt
+```
+
+Without `--include-untracked`, `plan.txt` would have stayed in the working directory.
+
+</details>
+
+---
+
+# Self-Assessment for Part 3
+
+1. Complete the comparison: `--soft`, `--mixed` and `--hard` all move the branch. What does each do to the index and the working directory?
+2. A faulty commit is on the shared `main`. Reset or revert? Why?
+3. Name two kinds of work that the reflog cannot recover.
+4. A teammate asks you to send them your reflog entry `HEAD@{3}`, so that they can use it. Why will that not work, and what would?
+5. What is the difference between `main..feature` and `main...feature` with `git log`? And with `git diff`?
+6. A bug appeared somewhere in the last 1,000 commits. About how many tests does `git bisect` need?
+7. Why does a plain `git pull` sometimes stop and ask you to choose?
+8. Why is `--force-with-lease` safer than `--force`, and when can it still fail to protect you?
+9. You pushed a customer's personal data. Why is rotating credentials not a solution here, unlike for an API key?
+
+<details>
+<summary>Show answers</summary>
+
+1. `--soft` changes neither, so the undone changes appear staged. `--mixed` resets the index, so they appear as unstaged changes. `--hard` resets both, and uncommitted changes are lost.
+2. Revert. It adds a commit, so everyone can pull normally. Reset removes a commit that others have, which makes their history diverge from yours.
+3. Changes that were never committed, for example discarded with `git restore`, and commits whose entries have expired and been removed by garbage collection. Work in another clone is a further example.
+4. The reflog is local, so their `HEAD@{3}` is something else. Push a branch that points to the commit, so that they can fetch it.
+5. With `git log`, two dots show commits in `feature` but not in `main`, and three dots show commits in either one but not both. With `git diff`, two dots compare the two tips, and three dots show the changes in `feature` since the common ancestor.
+6. About 10, because each test halves the candidates and 2 to the power of 10 is 1,024.
+7. The branches have diverged. Git can merge or rebase, and since version 2.33 it does not choose for you. Pass an option or set `pull.rebase` or `pull.ff`.
+8. It refuses to overwrite the remote branch if it is not where your remote-tracking branch says it is, so you do not remove unseen commits. If you, or your editor in the background, have fetched without looking at the new commits, the check passes and those commits can still be overwritten.
+9. A key can be replaced, so the leaked value becomes useless. Personal data stays true. The history must therefore be rewritten, the hosting service contacted, and the breach reported according to your organisation's rules.
+
+</details>
+
+## Sources and Further Reading
+
+- Chacon and Straub (2014), [section 7.7, "Reset Demystified"](https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified)
+- Git project, [gitrevisions](https://git-scm.com/docs/gitrevisions) and [git-bisect](https://git-scm.com/docs/git-bisect)
+- GitHub, [Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+
+Full details are in [REFERENCES.md](REFERENCES.md).
+
+---
+
+*Continue to [Part 4: Remotes and Collaboration](4-GUIDE-REMOTES-AND-COLLABORATION.md)*

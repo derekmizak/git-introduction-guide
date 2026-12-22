@@ -1,9 +1,9 @@
-# Complete Git Guide for Students
-## Comprehensive Reference Based on Cloud Platform Development Week 4
+# Complete Git Guide for Students - PART 1
+## Fundamentals
 
 ---
 
-# 📑 TABLE OF CONTENTS
+# TABLE OF CONTENTS
 
 ## Part 1: Fundamentals
 1. [Introduction to Git](#1-introduction-to-git)
@@ -13,35 +13,77 @@
 5. [Working with Files](#5-working-with-files)
 6. [Viewing History](#6-viewing-history)
 
-## Part 2: Branching and Advanced Operations
-7. [Branching Fundamentals](#7-branching-fundamentals)
-8. [Understanding HEAD](#8-understanding-head)
-9. [Merging Strategies](#9-merging-strategies)
-10. [Resolving Conflicts](#10-resolving-conflicts)
+## Part 2: Branching and Merging
+7. [Branching Fundamentals](2-GUIDE-BRANCHING-AND-MERGING.md#7-branching-fundamentals)
+8. [Understanding HEAD](2-GUIDE-BRANCHING-AND-MERGING.md#8-understanding-head)
+9. [Merging Strategies](2-GUIDE-BRANCHING-AND-MERGING.md#9-merging-strategies)
+10. [Resolving Conflicts](2-GUIDE-BRANCHING-AND-MERGING.md#10-resolving-conflicts)
 
-## Part 3: Advanced Local Operations
-11. [Stashing](#11-stashing)
-12. [Resetting and Reverting](#12-resetting-and-reverting)
-13. [Git Reflog](#13-git-reflog)
-14. [Navigation Through History](#14-navigation-through-history)
+## Part 3: Undoing Changes and Recovery
+11. [Stashing](3-GUIDE-UNDOING-AND-RECOVERY.md#11-stashing)
+12. [Resetting and Reverting](3-GUIDE-UNDOING-AND-RECOVERY.md#12-resetting-and-reverting)
+13. [Git Reflog](3-GUIDE-UNDOING-AND-RECOVERY.md#13-git-reflog)
+14. [Navigation Through History](3-GUIDE-UNDOING-AND-RECOVERY.md#14-navigation-through-history)
+15. [Handling Diverged Branches](3-GUIDE-UNDOING-AND-RECOVERY.md#15-handling-diverged-branches)
+16. [Recovering from Accidental Pushes](3-GUIDE-UNDOING-AND-RECOVERY.md#16-recovering-from-accidental-pushes)
 
-## Part 4: Remote Repositories
-15. [Understanding Remote Repositories](#15-understanding-remote-repositories)
-16. [Working with Origin](#16-working-with-origin)
-17. [Push, Pull, and Fetch](#17-push-pull-and-fetch)
-18. [Pull Requests](#18-pull-requests)
-19. [Collaboration Workflows](#19-collaboration-workflows)
+## Part 4: Remotes and Collaboration
+17. [Understanding Remote Repositories](4-GUIDE-REMOTES-AND-COLLABORATION.md#17-understanding-remote-repositories)
+18. [Working with Origin](4-GUIDE-REMOTES-AND-COLLABORATION.md#18-working-with-origin)
+19. [Push, Pull, and Fetch](4-GUIDE-REMOTES-AND-COLLABORATION.md#19-push-pull-and-fetch)
+20. [Pull Requests](4-GUIDE-REMOTES-AND-COLLABORATION.md#20-pull-requests)
+21. [Collaboration Workflows](4-GUIDE-REMOTES-AND-COLLABORATION.md#21-collaboration-workflows)
+22. [Best Practices](4-GUIDE-REMOTES-AND-COLLABORATION.md#22-best-practices)
+23. [Common Workflows](4-GUIDE-REMOTES-AND-COLLABORATION.md#23-common-workflows)
+24. [Troubleshooting Guide](4-GUIDE-REMOTES-AND-COLLABORATION.md#24-troubleshooting-guide)
+25. [Exercises and Practice](4-GUIDE-REMOTES-AND-COLLABORATION.md#25-exercises-and-practice)
+26. [Quick Reference](4-GUIDE-REMOTES-AND-COLLABORATION.md#26-quick-reference)
 
-## Part 5: Practical Application
-20. [Best Practices](#20-best-practices)
-21. [Common Workflows](#21-common-workflows)
-22. [Troubleshooting Guide](#22-troubleshooting-guide)
-23. [Exercises and Practice](#23-exercises-and-practice)
-24. [Quick Reference](#24-quick-reference)
+## Part 5: GitHub Step by Step
+27. [Git and GitHub](5-GUIDE-GITHUB-STEP-BY-STEP.md#27-git-and-github)
+28. [Account and Authentication](5-GUIDE-GITHUB-STEP-BY-STEP.md#28-account-and-authentication)
+29. [Publishing Your First Repository](5-GUIDE-GITHUB-STEP-BY-STEP.md#29-publishing-your-first-repository)
+30. [Planning Work with Issues](5-GUIDE-GITHUB-STEP-BY-STEP.md#30-planning-work-with-issues)
+31. [Pull Requests and Code Review](5-GUIDE-GITHUB-STEP-BY-STEP.md#31-pull-requests-and-code-review)
+32. [Automated Checks with GitHub Actions](5-GUIDE-GITHUB-STEP-BY-STEP.md#32-automated-checks-with-github-actions)
+33. [Protecting Main](5-GUIDE-GITHUB-STEP-BY-STEP.md#33-protecting-main)
+34. [Forks and Open Source](5-GUIDE-GITHUB-STEP-BY-STEP.md#34-forks-and-open-source)
+
+## Part 6: Git Internals and Further Tools
+35. [The Object Model](6-GUIDE-GIT-INTERNALS.md#35-the-object-model)
+36. [References, HEAD and the Index](6-GUIDE-GIT-INTERNALS.md#36-references-head-and-the-index)
+37. [Tags and Releases](6-GUIDE-GIT-INTERNALS.md#37-tags-and-releases)
+38. [Worktrees](6-GUIDE-GIT-INTERNALS.md#38-worktrees)
+39. [Large Files](6-GUIDE-GIT-INTERNALS.md#39-large-files)
+40. [Submodules](6-GUIDE-GIT-INTERNALS.md#40-submodules)
+
+## Part 7: Security Best Practices and Tools
+41. [Threats: What Can Go Wrong](7-GUIDE-SECURITY-BEST-PRACTICES.md#41-threats-what-can-go-wrong)
+42. [Never Commit Secrets](7-GUIDE-SECURITY-BEST-PRACTICES.md#42-never-commit-secrets)
+43. [Finding Secrets with Tools](7-GUIDE-SECURITY-BEST-PRACTICES.md#43-finding-secrets-with-tools)
+44. [Responding to a Leak](7-GUIDE-SECURITY-BEST-PRACTICES.md#44-responding-to-a-leak)
+45. [Testing Code and Dependencies](7-GUIDE-SECURITY-BEST-PRACTICES.md#45-testing-code-and-dependencies)
+46. [Securing Your GitHub Repository](7-GUIDE-SECURITY-BEST-PRACTICES.md#46-securing-your-github-repository)
+47. [Signing Commits](7-GUIDE-SECURITY-BEST-PRACTICES.md#47-signing-commits)
+
+See the [README](README.md) for the course outcomes and the suggested weekly plan.
 
 ---
 
 # PART 1: FUNDAMENTALS
+
+**Before you start:** you need a terminal and a text editor. No Git knowledge is assumed.
+
+## Learning Outcomes
+
+After completing this part you will be able to:
+
+- **LO1.1** Explain what a distributed version control system does and why teams use one.
+- **LO1.2** Install and configure Git, and create or clone a repository.
+- **LO1.3** Describe the working directory, staging area and repository, and predict how commands move changes between them.
+- **LO1.4** Record focused commits with informative messages.
+- **LO1.5** Exclude files with `.gitignore`.
+- **LO1.6** Investigate history with `git log`, `git show` and `git diff`.
 
 ---
 
@@ -86,8 +128,8 @@ Create isolated development environments (branches) without affecting the main c
 ### 5. **Experimentation**
 Try new features safely in branches without risk to the main project.
 
-### 6. **Backup**
-Your repository serves as a backup of your entire project history.
+### 6. **Recovery**
+Every clone contains the full history. Once you push to a remote or clone elsewhere, a lost computer does not mean lost work. A repository that exists only on your laptop is not a backup.
 
 ## History of Git
 
@@ -110,7 +152,7 @@ In 2005, the Linux kernel development team needed a new version control system a
 
 1. **Speed**: Designed to handle large projects efficiently
 2. **Distributed Development**: Every developer has complete project history
-3. **Strong Integrity**: Every commit is securely hashed (SHA-1), preventing tampering
+3. **Strong Integrity**: Every object is identified by a cryptographic hash of its content, so corruption or alteration is detectable. The default is SHA-1, which is no longer considered collision resistant; Git uses a hardened implementation and also supports SHA-256
 4. **Non-linear Development**: Powerful branching and merging capabilities
 
 ### Git vs Other Version Control Systems
@@ -120,8 +162,7 @@ In 2005, the Linux kernel development team needed a new version control system a
 | Type | Distributed | Centralized | Centralized |
 | Speed | Very Fast | Moderate | Slow |
 | Offline Work | Yes | Limited | No |
-| Branching | Excellent | Poor | Poor |
-| Learning Curve | Steeper | Moderate | Easy |
+| Branches | Lightweight names for commits | Directory copies on the server | Per-file branch tags |
 
 ---
 
@@ -129,11 +170,13 @@ In 2005, the Linux kernel development team needed a new version control system a
 
 ## Installation
 
+[SETUP.md](SETUP.md) explains the installation of all course tools on Windows and macOS. The short version for Git alone:
+
 ### Windows
-1. Download from [git-scm.com](https://git-scm.com)
-2. Run installer
-3. Follow installation wizard
-4. Verify: Open Command Prompt and type `git --version`
+1. Download from [git-scm.com](https://git-scm.com), or run `winget install --id Git.Git -e --source winget` in PowerShell
+2. Run the installer and keep the default settings
+3. Open **Git Bash** from the Start menu, and use it for all commands in this course
+4. Verify: type `git --version`
 
 ### macOS
 **Option 1: Homebrew**
@@ -181,10 +224,12 @@ git config --global user.email "your.email@example.com"
 git config --global init.defaultBranch main
 ```
 
+Without this setting, Git 2.x may name the first branch `master`. This guide uses `main` throughout and passes `-b main` to `git init` (Git 2.28+) so that the commands work with either configuration.
+
 ### Set Default Text Editor (Optional)
 ```bash
 # For VS Code
-git config --global core.editor "code --wait"
+git config --global core.editor "code --wait"   # macOS: see SETUP.md, step 4
 
 # For Nano
 git config --global core.editor nano
@@ -227,6 +272,8 @@ git config --global core.autocrlf true
 git config --global core.autocrlf input
 ```
 
+Run only the line-ending command for your own system. On Windows, the message "LF will be replaced by CRLF" is then information, not an error.
+
 ## Creating a Repository
 
 ### Method 1: Initialize a New Repository
@@ -238,7 +285,7 @@ Create a Git repository in an existing directory:
 cd my-project
 
 # Initialize Git repository
-git init
+git init -b main
 ```
 
 **What happens:**
@@ -287,7 +334,7 @@ mkdir my-awesome-project
 cd my-awesome-project
 
 # Initialize Git
-git init
+git init -b main
 
 # Create a README file
 echo "# My Awesome Project" > README.md
@@ -354,10 +401,10 @@ Untracked files:
 # Stage a specific file
 git add filename.txt
 
-# Stage all files in current directory
+# Stage all changes in the current directory and below
 git add .
 
-# Stage all modified files
+# Stage all changes in the whole repository (new, modified, deleted)
 git add -A
 
 # Stage all files with specific extension
@@ -393,7 +440,7 @@ git commit --amend
 
 **Commit Message Best Practices:**
 
-✅ **Good commit messages:**
+**Good commit messages:**
 ```
 Add user authentication feature
 Fix login bug when password contains special characters
@@ -401,7 +448,7 @@ Update README with installation instructions
 Refactor database connection logic
 ```
 
-❌ **Bad commit messages:**
+**Bad commit messages:**
 ```
 Update
 Fixed stuff
@@ -418,7 +465,7 @@ More detailed explanation if needed. Wrap at 72 characters.
 Explain what and why, not how.
 
 - Bullet points are okay
-- Use present tense: "Fix bug" not "Fixed bug"
+- Use the imperative mood: "Fix bug" not "Fixed bug"
 ```
 
 ### 4. View Commit History
@@ -624,9 +671,9 @@ git status
 ### Working Directory → Staging Area
 ```bash
 git add <file>          # Stage specific file
-git add .               # Stage all files
-git add -A              # Stage all files (including deletions)
-git add -u              # Stage modified and deleted files only
+git add .               # Stage all changes in this directory and below
+git add -A              # Stage all changes in the whole repository
+git add -u              # Stage tracked files only (no new files)
 ```
 
 ### Staging Area → Repository
@@ -852,7 +899,7 @@ out/
 curl -L https://www.toptal.com/developers/gitignore/api/python > .gitignore
 
 # Multiple technologies
-curl -L https://www.toptal.com/developers/gitignore/api/python,node,vscode > .gitignore
+curl -L https://www.toptal.com/developers/gitignore/api/python,node,visualstudiocode > .gitignore
 ```
 
 ### Adding .gitignore to Repository
@@ -898,8 +945,9 @@ touch ~/.gitignore_global
 git config --global core.excludesfile ~/.gitignore_global
 
 # Add common patterns
-echo ".DS_Store" >> ~/.gitignore_global
-echo "Thumbs.db" >> ~/.gitignore_global
+echo ".DS_Store" >> ~/.gitignore_global      # macOS
+echo "Thumbs.db" >> ~/.gitignore_global      # Windows
+echo "desktop.ini" >> ~/.gitignore_global    # Windows
 echo "*.swp" >> ~/.gitignore_global
 ```
 
@@ -1189,7 +1237,7 @@ git show
 git show abc1234
 
 # Show a commit using full hash
-git show 1a2b3c4d5e6f7g8h9i0j
+git show 1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b
 ```
 
 **What you see:**
@@ -1272,7 +1320,7 @@ git show HEAD
 #### Example 2: Check Previous Work
 
 ```bash
-# What did I do in my last commit?
+# What did I do in the commit before my last one?
 git show HEAD~1
 
 # What about 3 commits ago?
@@ -1301,7 +1349,7 @@ git show HEAD -- filename.txt
 
 #### Example 4: Debugging - When Did It Break?
 
-**Scenario:** Your code works now but broke 5 commits ago. Let's investigate:
+**Scenario:** Your code is broken now, but it worked 5 commits ago. Let's investigate:
 
 ```bash
 # Check current state
@@ -1310,11 +1358,13 @@ git show HEAD:app.js
 # Check 2 commits ago
 git show HEAD~2:app.js
 
-# Check 5 commits ago (when it broke)
+# Check 5 commits ago (when it still worked)
 git show HEAD~5:app.js
 
-# See the exact changes that broke it
-git show HEAD~5
+# If HEAD~2 is broken too, inspect the commits in between
+git show HEAD~4
+git show HEAD~3
+git show HEAD~2
 ```
 
 ### Advanced git show Options
@@ -1364,7 +1414,7 @@ git show HEAD~2:README.md
 
 ### When to Use git show
 
-✅ **Use git show when:**
+**Use git show when:**
 - You want to see what's in a specific commit
 - Reviewing someone else's work
 - Debugging when something broke
@@ -1394,7 +1444,7 @@ diff --git a/app.js b/app.js
 index abc1234..def5678 100644
 --- a/app.js
 +++ b/app.js
-@@ -10,7 +10,8 @@ function calculateTotal(items) {
+@@ -10,6 +10,7 @@ function calculateTotal(items) {
    let total = 0;
    for (let item of items) {
 -    total += item.price;
@@ -1411,7 +1461,7 @@ index abc1234..def5678 100644
 - `-` (red) = lines removed
 - `+` (green) = lines added
 - Lines without +/- are context (unchanged)
-- `@@ -10,7 +10,8 @@` shows line numbers (old file, new file)
+- `@@ -10,6 +10,7 @@` shows the start line and number of lines (old file, new file)
 
 ### Basic git diff Commands
 
@@ -1522,7 +1572,7 @@ git diff abc1234 -- app.js
 # Difference between two branches
 git diff main feature
 
-# What's in feature but not in main
+# Same as above (two dots compare the two branch tips)
 git diff main..feature
 
 # What changed in feature since branching from main
@@ -1575,20 +1625,21 @@ git diff HEAD --name-only
 # Teammate pushed to feature branch
 git fetch origin
 
-# What did they change?
-git diff main origin/feature-branch
+# What did they change since branching from main?
+# (Three dots. Two dots would also show newer changes on main.)
+git diff main...origin/feature-branch
 
 # Check specific file they changed
-git diff main origin/feature-branch -- important-file.js
+git diff main...origin/feature-branch -- important-file.js
 
 # Get just the file names
-git diff --name-only main origin/feature-branch
+git diff --name-only main...origin/feature-branch
 ```
 
 #### Scenario 4: Finding When Something Broke
 
 ```bash
-# Code works in HEAD but didn't 5 commits ago
+# Code worked 5 commits ago but is broken in HEAD
 # Find what changed
 
 # See all changes
@@ -1640,7 +1691,7 @@ git show HEAD
 # See how current state differs from last commit
 git diff HEAD
 
-# See what's in 3rd-to-last commit
+# See the commit 3 before the latest one
 git show HEAD~3
 
 # See how current state differs from 3 commits ago
@@ -1732,5 +1783,141 @@ git diff HEAD
 
 ---
 
+# Lab 1: Build a Clean History (60 min)
+
+**Outcomes:** LO1.2 to LO1.6
+
+### Task 1: Setup
+
+```bash
+git init -b main lab1
+cd lab1
+printf '# Study Notes\n\n## Git\n' > notes.md
+echo "Buy coffee" > private.txt
+echo "debug output" > run.log
+```
+
+### Task 2: Ignore First
+
+Create a `.gitignore` that excludes `private.txt` and every `.log` file. Commit only `.gitignore`. Then commit `notes.md` separately.
+
+### Task 3: Two Changes, Two Commits
+
+```bash
+echo "- A commit is a snapshot" >> notes.md
+echo "Read chapter 1" > todo.md
+```
+
+Commit these as **two** commits, each with one purpose.
+
+### Task 4: Predict the Three Diffs
+
+```bash
+echo "- The index is the next commit" >> notes.md
+git add notes.md
+echo "- HEAD is the current commit" >> notes.md
+```
+
+Before running them, write down which of the two new lines each command shows: `git diff`, `git diff --staged`, `git diff HEAD`.
+
+### Task 5: Correct a Message
+
+Run `git commit -m "Updaet notes"`, then correct the message without creating an additional commit. Which change is still uncommitted?
+
+### Task 6: Question the History
+
+Using only Git commands, find: (a) the number of commits, (b) the commit that introduced the text "snapshot", (c) the files changed by the second commit.
+
+<details>
+<summary>Solutions</summary>
+
+**Task 2**
+
+```bash
+printf 'private.txt\n*.log\n' > .gitignore
+git add .gitignore
+git commit -m "Ignore private notes and logs"
+git add notes.md
+git commit -m "Add study notes"
+git status --short              # Prints nothing
+```
+
+**Task 3**
+
+```bash
+git add notes.md
+git commit -m "Describe commits in notes"
+git add todo.md
+git commit -m "Add reading list"
+```
+
+Separate commits can be understood, reviewed and reverted independently.
+
+**Task 4.** `git diff` shows only the HEAD line (working directory compared with index). `git diff --staged` shows only the index line (index compared with last commit). `git diff HEAD` shows both. The same file is staged *and* modified, because staging takes a copy of the content at that moment.
+
+**Task 5**
+
+```bash
+git commit -m "Updaet notes"
+git commit --amend -m "Explain the index in notes"
+git status --short              #  M notes.md
+```
+
+The HEAD line is still uncommitted. Amending is acceptable here because the commit has not been shared.
+
+**Task 6**
+
+```bash
+git rev-list --count HEAD                   # 5
+git log --oneline -S "snapshot"             # Describe commits in notes
+git show --name-only --format=%s HEAD~3     # Add study notes, notes.md
+```
+
+With five commits, `HEAD` is the fifth and `HEAD~3` the second.
+
+</details>
+
+---
+
+# Self-Assessment for Part 1
+
+Answer in writing before you open the answers.
+
+1. In what sense is Git *distributed*? Name one practical advantage.
+2. Why does Git have a staging area instead of committing every changed file?
+3. You edit a file, run `git add`, edit it again and commit. Which version is in the commit?
+4. You add `config.txt` to `.gitignore`, but `git status` still reports changes in it. Why, and what is the solution?
+5. Which Git commands need a network connection, and which do not?
+6. Improve this commit message: "fixed stuff".
+7. Which command shows exactly what your next commit will contain?
+8. Is a Git repository on your laptop a backup?
+9. `git restore notes.md` removed an hour of work. Can the reflog bring it back?
+
+<details>
+<summary>Show answers</summary>
+
+1. Every clone contains the complete history, not only the latest files. You can commit, compare and branch offline, and each clone can restore the project if the server fails.
+2. It lets you choose what belongs together, so that one commit has one purpose even if you changed several things at once.
+3. The version at the time of `git add`. The second edit remains unstaged until you add it.
+4. The file is already tracked, and ignore rules affect only untracked files. Run `git rm --cached config.txt` and commit. The file stays on your disk but remains in older commits.
+5. `git commit` works entirely on your computer. Only commands that exchange data with a remote, such as `clone`, `fetch`, `pull` and `push`, need the network.
+6. A good message names the change and, if needed, the reason. Example: "Reject empty usernames at login", followed by a body such as "The form accepted an empty name and created unusable accounts."
+7. `git diff --staged`.
+8. Not by itself. If the disk fails, the repository is lost. It becomes part of a backup once it is pushed or copied elsewhere, and even then only committed work is included.
+9. No. The reflog records commits, not uncommitted edits. If you had staged the content, `git fsck --lost-found` might find the blob. Your editor's local history is another chance.
+
+</details>
+
+## Sources and Further Reading
+
+- Chacon and Straub (2014), [chapters 1 and 2](https://git-scm.com/book/en/v2)
+- Spinellis (2012), a two-page overview of Git
+- Perez De Rosso and Jackson (2013), on why the staging area confuses users
+- Beams, [How to Write a Git Commit Message](https://cbea.ms/git-commit/)
+
+Full details are in [REFERENCES.md](REFERENCES.md).
+
+---
+
 *End of Part 1*
-*Continue to Part 2 for Branching, Merging, and Advanced Topics*
+*Continue to [Part 2: Branching and Merging](2-GUIDE-BRANCHING-AND-MERGING.md)*
