@@ -77,7 +77,9 @@ You can do 80% of Git work with just 5 commands:
 ### Step 1: Create a Project
 
 ```bash
-# Create folder
+# Create a folder for the course, and a project in it
+mkdir -p ~/git-course
+cd ~/git-course
 mkdir my-first-project
 cd my-first-project
 
@@ -111,6 +113,8 @@ Untracked files:
 ```bash
 git add README.md
 ```
+
+**Windows:** the message "LF will be replaced by CRLF" is information about line endings, not an error. [SETUP.md](SETUP.md#step-4-configure-git) explains it.
 
 ### Step 5: Commit (Save Snapshot)
 
@@ -443,7 +447,9 @@ Follow the [12-week plan](README.md#suggested-12-week-plan), which starts with [
 Try this 10-minute exercise:
 
 ```bash
-# 1. Create project
+# 1. Create project (outside your first one)
+mkdir -p ~/git-course
+cd ~/git-course
 mkdir git-practice
 cd git-practice
 git init -b main

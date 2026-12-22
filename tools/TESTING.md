@@ -28,7 +28,8 @@ The script cannot test these. Follow the text literally and note every differenc
 | `git commit` without `-m` | Opens the configured editor |
 | Quick Start | All steps work as written |
 | Part 5, section 28, Method A: `gh auth login` in Git Bash | Arrow keys work, or the PowerShell note applies |
-| Part 5, section 28, Method B: SSH key and agent | `ssh -T git@github.com` greets the user |
+| Part 5, section 28, Method B: SSH key **with a passphrase**, and agent | `ssh -T git@github.com` greets the user |
+| Part 5, section 28, Method C: push with a token | The Credential Manager window matches the description |
 | Part 7, section 45: virtual environment, `pip-audit`, `bandit` | Activation path is correct; both tools run |
 | Part 7, section 47: signing with an SSH key | `git log --show-signature -1` reports a good signature |
 

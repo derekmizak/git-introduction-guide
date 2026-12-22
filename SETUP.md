@@ -76,11 +76,18 @@ git config --global user.email "your.email@example.com"
 git config --global init.defaultBranch main
 ```
 
-Then set the line-ending option for **your** system:
+Then set the line-ending option. Run **only the command for your system**.
+
+Windows:
 
 ```bash
-git config --global core.autocrlf true      # Windows
-git config --global core.autocrlf input     # macOS
+git config --global core.autocrlf true
+```
+
+macOS:
+
+```bash
+git config --global core.autocrlf input
 ```
 
 **Why?** Windows traditionally ends lines with two characters (CRLF), macOS with one (LF). With these settings, Git stores LF in the repository on both systems, so teammates do not see changes in every line.
@@ -91,7 +98,7 @@ On Windows you will often see this message. It is information, not an error:
 warning: in the working copy of 'notes.md', LF will be replaced by CRLF the next time Git touches it
 ```
 
-**Optional, to use Visual Studio Code for commit messages:**
+**Optional, to use Visual Studio Code for commit messages** (it must be installed, see step 2):
 
 ```bash
 git config --global core.editor "code --wait"
@@ -112,10 +119,23 @@ git --version          # 2.28 or later; 2.34 or later for signing in Part 7
 python3 --version      # 3.9 or later
 gh --version
 gitleaks version
-git config --global --list
+git config --global user.name
+git config --global user.email
+git config --global core.autocrlf      # Windows: true, macOS: input
 ```
 
-Every command must print a result. If not, see the table below.
+Every command must print a result. If `user.name` or `user.email` prints nothing, repeat step 4: Git cannot commit without them. For other problems, see the table below.
+
+---
+
+## Step 6: Create a Course Folder
+
+```bash
+mkdir -p ~/git-course
+cd ~/git-course
+```
+
+**Run `cd ~/git-course` before you start each lab or exercise**, unless its text says that you continue in an existing repository. Otherwise you may create a repository inside another one by accident. To check, run `git status`: in the course folder it must answer `fatal: not a git repository`.
 
 ---
 

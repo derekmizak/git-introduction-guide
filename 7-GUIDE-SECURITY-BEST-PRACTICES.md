@@ -198,23 +198,40 @@ python -m pip install pip-audit bandit
 
 Run only the `source` line for your system. In each new terminal window, activate the environment again before you use the tools.
 
-```bash
-# Python
-pip-audit -r requirements.txt
+Create a small project to practise on. It contains an outdated library and a deliberate flaw. **Do not install or run it.**
 
-# Node.js
-npm audit
+```bash
+mkdir -p ~/git-course/audit-demo/src
+cd ~/git-course/audit-demo
+echo "requests==2.19.1" > requirements.txt
+cat > src/app.py << 'EOF'
+import subprocess
+
+
+def count_lines(filename):
+    subprocess.run(f"wc -l {filename}", shell=True)
+EOF
 ```
+
+Audit the dependencies:
+
+```bash
+pip-audit -r requirements.txt     # Reports known vulnerabilities
+```
+
+For JavaScript projects, `npm audit` does the same. It needs Node.js, which this course does not use.
 
 For each finding, ask: which version fixes it, does our code use the affected function, and does the update break our tests? Record exact versions in a lock file or pinned requirements, so that everyone tests the same thing.
 
 ## Static Analysis
 
 ```bash
-bandit -r src/          # Installed above, in the virtual environment
+bandit -r src/                    # Reports shell=True with high severity
 ```
 
-A typical finding is command injection. In the first version, a file name such as `x; rm -rf ~` would run a second command:
+⚠️ Read the whole output. If the folder does not exist, Bandit still prints "No issues identified". A scan of nothing is not a clean result.
+
+The finding is a possible command injection. In the first version, a file name such as `x; rm -rf ~` would run a second command:
 
 ```python
 # Vulnerable: the shell interprets the user's input

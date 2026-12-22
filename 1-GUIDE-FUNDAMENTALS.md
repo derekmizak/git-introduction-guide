@@ -264,15 +264,23 @@ git config --global color.ui auto
 
 # Set default push behavior
 git config --global push.default simple
+```
 
-# Set line ending handling (Windows)
+**Line endings:** run only the command for your own system.
+
+Windows:
+
+```bash
 git config --global core.autocrlf true
+```
 
-# Set line ending handling (Mac/Linux)
+macOS and Linux:
+
+```bash
 git config --global core.autocrlf input
 ```
 
-Run only the line-ending command for your own system. On Windows, the message "LF will be replaced by CRLF" is then information, not an error.
+On Windows, the message "LF will be replaced by CRLF" is then information, not an error.
 
 ## Creating a Repository
 

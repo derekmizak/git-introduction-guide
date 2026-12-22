@@ -74,7 +74,7 @@ Parts 4 and 5 are interleaved, because Part 4 explains remotes and Part 5 applie
 1. **Type the commands** instead of copying them. Read the output each time.
 2. **Predict before you press Enter.** If the result surprises you, you have found something to learn.
 3. **Answer questions in writing** before you open the answers.
-4. **Use a practice repository.** Never experiment on work you cannot afford to lose.
+4. **Use a practice repository.** Never experiment on work you cannot afford to lose. Begin each new lab with `cd ~/git-course` (see [SETUP.md, step 6](SETUP.md#step-6-create-a-course-folder)), so that you do not create one repository inside another.
 5. **When stuck**, run `git status` first. It usually names the next step.
 
 Answers are collapsed on GitHub: click the heading to open them. Plain text editors display them directly, so scroll with care.

@@ -98,6 +98,7 @@ An SSH key pair has a **private** key, which never leaves your computer, and a *
 ```bash
 # 1. Look for an existing key first, to avoid overwriting it
 ls -al ~/.ssh
+# "No such file or directory" means that you have no keys yet. Continue.
 
 # 2. Create a key. Accept the default location and set a passphrase.
 ssh-keygen -t ecdsa -b 384 -C "your.email@example.com"
@@ -105,8 +106,8 @@ ssh-keygen -t ecdsa -b 384 -C "your.email@example.com"
 # 3. Start the agent and add the key
 eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ecdsa
-# In Git Bash, this agent ends with the window. Repeat step 3 in a
-# new window, or enter the passphrase when Git asks for it.
+# In Git Bash, a new window does not know about this agent. Repeat step 3
+# there, or enter the passphrase when Git asks for it.
 
 # 4. Print the PUBLIC key (note the .pub ending) and copy it
 cat ~/.ssh/id_ecdsa.pub
@@ -127,7 +128,7 @@ On first connection, SSH shows a fingerprint. Compare it with [GitHub's publishe
 1. Open **Settings > Developer settings > Personal access tokens > Fine-grained tokens** and generate a token.
 2. Set a short expiry, select only the repositories you need, and grant **Contents: Read and write**.
 3. Copy the token. GitHub shows it only once.
-4. When Git asks for a password during `git push`, paste the token.
+4. When Git asks for a password during `git push`, paste the token. On Windows, a sign-in window from Git Credential Manager may appear instead. Choose **Token** there, or sign in with your browser, in which case you need no token.
 
 **Limitation:** at the time of writing, fine-grained tokens do not work for repositories where you are an outside or repository collaborator, nor for public repositories of which you are not a member. For pair work in this course, use Method A or B.
 
