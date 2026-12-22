@@ -20,6 +20,9 @@ class PlannerTest(unittest.TestCase):
     def test_remaining_is_never_negative(self):
         self.assertEqual(planner.remaining_hours([12], goal=10), 0)
 
+    def test_average(self):
+        self.assertEqual(planner.average_hours([2, 4]), 3)
+
 
 if __name__ == "__main__":
     unittest.main()
