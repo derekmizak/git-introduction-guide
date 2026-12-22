@@ -1,6 +1,6 @@
 """Functions for planning study time. All values are hours."""
 
-WEEKLY_GOAL = 10
+WEEKLY_GOAL = 15
 
 
 def remaining_hours(hours, goal=WEEKLY_GOAL):
