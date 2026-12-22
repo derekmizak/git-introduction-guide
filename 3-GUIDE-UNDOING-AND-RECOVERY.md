@@ -1323,6 +1323,7 @@ git bisect good
 
 # Continue until:
 # "abc1234 is the first bad commit"
+# (Git 2.55 and later print: first 'bad' commit)
 
 # Done!
 git bisect reset

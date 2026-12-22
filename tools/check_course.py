@@ -92,7 +92,7 @@ def advanced():
         if "# If bug exists" in block:
             block = block.split("# Git checks out")[0] + (
                 "for i in 1 2 3 4; do\n"
-                '  if git bisect log | grep -q "first bad"; then break; fi\n'
+                '  if git bisect log | grep -qE "first \'?bad"; then break; fi\n'
                 "  if grep -q BUG app.js; then git bisect bad; else git bisect good; fi\n"
                 "done\ngit bisect reset\n"
             )
@@ -220,6 +220,8 @@ def run(name, bash, folder):
     except subprocess.TimeoutExpired:
         return "FAIL", "timed out", ""
     output = result.stdout.decode("utf-8", "replace").replace("\r\n", "\n")
+    # Since Git 2.55, bisect puts the term in quotation marks.
+    output = output.replace("first 'bad' commit", "first bad commit")
     failed = [line[3:] for line in output.split("\n") if line.startswith("!! ")]
     if WINDOWS:
         failed = [line.replace("py -3", "python3") for line in failed]
