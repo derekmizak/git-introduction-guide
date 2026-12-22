@@ -15,5 +15,5 @@ def total_hours(hours):
     return sum(hours)
 
 
-def longest(h):
-    return max(h)
+def longest_session(hours):
+    return max(hours)
