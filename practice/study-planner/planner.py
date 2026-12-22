@@ -16,4 +16,5 @@ def total_hours(hours):
 
 
 def longest_session(hours):
+    """Return the longest session, or 0 if there is none."""
     return max(hours, default=0)
