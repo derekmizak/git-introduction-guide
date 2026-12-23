@@ -1,9 +1,21 @@
 # Complete Git Guide for Students - PART 2
-## Branching, Merging, and Advanced Operations
+## Branching and Merging
 
 ---
 
-# PART 2: BRANCHING AND ADVANCED OPERATIONS
+# PART 2: BRANCHING AND MERGING
+
+**Before you start:** complete Part 1, including Lab 1.
+
+## Learning Outcomes
+
+After completing this part you will be able to:
+
+- **LO2.1** Create, switch, rename and delete branches.
+- **LO2.2** Explain what `HEAD` refers to, and work safely in detached `HEAD` state.
+- **LO2.3** Predict whether a merge will be a fast-forward or create a merge commit.
+- **LO2.4** Resolve a merge conflict and justify the result.
+- **LO2.5** Compare merging, squashing and rebasing, and select one for a given situation.
 
 ---
 
@@ -32,11 +44,11 @@ feature: C → D (new feature development)
 ```
 
 **Benefits:**
-- ✅ Isolate features/experiments
-- ✅ Multiple parallel development streams
-- ✅ Protect stable code
-- ✅ Easy code review
-- ✅ Safe experimentation
+- Isolate features/experiments
+- Multiple parallel development streams
+- Protect stable code
+- Easy code review
+- Safe experimentation
 
 ## Creating Branches
 
@@ -45,11 +57,13 @@ feature: C → D (new feature development)
 # Create branch
 git branch branch-name
 
-# Create and switch to branch
-git checkout -b branch-name
-# or (Git 2.23+)
+# Create and switch to branch (Git 2.23+)
 git switch -c branch-name
+# Older equivalent
+git checkout -b branch-name
 ```
+
+**Note on `git checkout`:** Git 2.23 split the overloaded `git checkout` command into `git switch` (branches and commits) and `git restore` (files). This guide uses the newer commands. `git checkout` still works, and you will meet it often in existing documentation.
 
 ### List Branches
 ```bash
@@ -73,11 +87,11 @@ git branch --no-merged
 
 ### Switch to Existing Branch
 ```bash
-# Switch to branch
-git checkout branch-name
-
-# Newer syntax (Git 2.23+)
+# Switch to branch (Git 2.23+)
 git switch branch-name
+
+# Older equivalent
+git checkout branch-name
 ```
 
 ### Switch with Uncommitted Changes
@@ -89,11 +103,11 @@ git commit -m "WIP: work in progress"
 
 # Option 2: Stash them (covered later)
 git stash
-git checkout other-branch
+git switch other-branch
 git stash pop
 
 # Option 3: Create new branch with changes
-git checkout -b new-branch-name
+git switch -c new-branch-name
 ```
 
 ## Deleting Branches
@@ -135,7 +149,7 @@ git branch -m old-name new-name
 git branch
 
 # Create new feature branch
-git checkout -b feature-login
+git switch -c feature-login
 
 # Make changes
 echo "login code" > login.js
@@ -145,7 +159,7 @@ git add login.js
 git commit -m "Add login functionality"
 
 # Switch back to main
-git checkout main
+git switch main
 
 # Merge feature
 git merge feature-login
@@ -269,7 +283,7 @@ git diff HEAD~2 HEAD
 git reset HEAD~1
 
 # Checkout previous commit
-git checkout HEAD~1
+git switch --detach HEAD~1
 ```
 
 ## Detached HEAD State
@@ -291,11 +305,14 @@ HEAD → Commit B (not on any branch)
 ### How to Enter Detached HEAD State
 
 ```bash
-# Checkout specific commit
+# Switch to a specific commit
+git switch --detach abc1234
+# Older equivalent
 git checkout abc1234
 
-# Output:
-# You are in 'detached HEAD' state...
+# Output of git switch:
+# HEAD is now at abc1234 Commit message
+# (git checkout also prints: You are in 'detached HEAD' state...)
 ```
 
 ### Why Detached HEAD?
@@ -310,7 +327,7 @@ git checkout abc1234
 
 ```bash
 # Enter detached HEAD
-git checkout abc1234
+git switch --detach abc1234
 
 # You can:
 # - View files
@@ -318,7 +335,7 @@ git checkout abc1234
 # - Make changes (but be careful!)
 
 # Return to branch
-git checkout main
+git switch main
 ```
 
 ### Making Commits in Detached HEAD
@@ -328,10 +345,10 @@ git checkout main
 **Safe Approach:**
 ```bash
 # 1. Checkout old commit
-git checkout abc1234
+git switch --detach abc1234
 
 # 2. Create new branch
-git checkout -b experiment-branch
+git switch -c experiment-branch
 
 # 3. Now you can commit safely
 git add .
@@ -347,27 +364,23 @@ main: A → B → C ← HEAD
 
 **Checkout B:**
 ```
-main: A → B ← HEAD (detached)
-           ↓
-           C ← main
+A → B → C ← main
+    ↑
+    HEAD (detached)
 ```
 
 **Make changes and commit:**
 ```
-main: A → B ← main
-           ↓
-           C
-
-           B → D ← HEAD (detached, will be lost!)
+A → B → C ← main
+     ↘
+      D ← HEAD (detached, not on any branch)
 ```
 
 **Create branch to save:**
 ```
-main: A → B ← main
-           ↓
-           C
-
-           B → D ← experiment ← HEAD (saved!)
+A → B → C ← main
+     ↘
+      D ← experiment ← HEAD (saved!)
 ```
 
 ## Moving HEAD
@@ -376,19 +389,19 @@ main: A → B ← main
 
 ```bash
 # Switch to branch
-git checkout branch-name
+git switch branch-name
 
 # Go to specific commit (detached HEAD)
-git checkout commit-hash
+git switch --detach commit-hash
 
 # Go back N commits (detached HEAD)
-git checkout HEAD~3
+git switch --detach HEAD~3
 ```
 
 ### Resetting HEAD
 
 ```bash
-# Move HEAD and keep changes in working directory
+# Move HEAD and keep changes staged
 git reset --soft HEAD~1
 
 # Move HEAD and unstage changes
@@ -410,13 +423,13 @@ git reset --hard HEAD~1
 git log --oneline
 
 # Checkout old commit
-git checkout abc1234
+git switch --detach abc1234
 
 # Look at the code
 cat old-file.js
 
 # Return to present
-git checkout main
+git switch main
 ```
 
 ### Example 2: Create Branch from Old Commit
@@ -425,7 +438,7 @@ git checkout main
 git log --oneline
 
 # Create branch from that commit
-git checkout -b bugfix abc1234
+git switch -c bugfix abc1234
 
 # Now you can work on this branch
 ```
@@ -440,10 +453,10 @@ git log --oneline
 git branch save-my-work
 
 # Switch to that branch
-git checkout save-my-work
+git switch save-my-work
 
 # Merge into main if needed
-git checkout main
+git switch main
 git merge save-my-work
 ```
 
@@ -490,7 +503,7 @@ No merge commit needed!
 
 ```bash
 # On main branch
-git checkout main
+git switch main
 
 # Merge feature branch
 git merge feature-branch
@@ -502,13 +515,13 @@ git merge feature-branch
 
 ```bash
 # Create and switch to feature branch
-git checkout -b feature-navbar
+git switch -c feature-navbar
 echo "navbar code" > navbar.js
 git add navbar.js
 git commit -m "Add navbar"
 
 # Switch to main
-git checkout main
+git switch main
 
 # Merge (fast-forward)
 git merge feature-navbar
@@ -575,19 +588,19 @@ Git creates a merge commit (M).
 
 ```bash
 # Start on main
-git checkout main
+git switch main
 echo "main work" > main.txt
 git add main.txt
 git commit -m "Work on main"
 
 # Create feature branch from old commit
-git checkout -b feature HEAD~1
+git switch -c feature HEAD~1
 echo "feature work" > feature.txt
 git add feature.txt
 git commit -m "Work on feature"
 
 # Merge into main (three-way merge)
-git checkout main
+git switch main
 git merge feature
 
 # Git creates merge commit
@@ -598,8 +611,10 @@ git merge feature
 
 Git automatically generates:
 ```
-Merge branch 'feature' into main
+Merge branch 'feature'
 ```
+
+When the target branch is not `main` or `master`, Git appends its name, for example `Merge branch 'feature' into develop`.
 
 You can customize it:
 ```bash
@@ -641,7 +656,7 @@ Feature branch commits (C, D, E, F) are combined into G.
 
 ```bash
 # On main branch
-git checkout main
+git switch main
 
 # Squash merge feature
 git merge --squash feature-branch
@@ -658,7 +673,7 @@ git commit -m "Add complete feature X"
 
 ```bash
 # Create feature with multiple commits
-git checkout -b feature-auth
+git switch -c feature-auth
 echo "step1" > auth.js && git add auth.js && git commit -m "Auth step 1"
 echo "step2" >> auth.js && git add auth.js && git commit -m "Auth step 2"
 echo "step3" >> auth.js && git add auth.js && git commit -m "Auth step 3"
@@ -667,7 +682,7 @@ echo "step3" >> auth.js && git add auth.js && git commit -m "Auth step 3"
 git log --oneline
 
 # Switch to main
-git checkout main
+git switch main
 
 # Squash merge
 git merge --squash feature-auth
@@ -684,16 +699,16 @@ git log --oneline
 
 ### Advantages
 
-✅ Clean, concise history
-✅ Easier to understand
-✅ Easy to revert (one commit)
-✅ Better for code review
+- Clean, concise history
+- Easier to understand
+- Easy to revert (one commit)
+- Better for code review
 
 ### Disadvantages
 
-❌ Loses detailed history
-❌ Can't see individual steps
-❌ Contributor information lost
+- Loses detailed history
+- Can't see individual steps
+- Contributor information lost
 
 ---
 
@@ -732,7 +747,7 @@ Commits E and F are replayed on top of D.
 
 ```bash
 # On feature branch
-git checkout feature-branch
+git switch feature-branch
 
 # Rebase onto main
 git rebase main
@@ -743,7 +758,7 @@ git rebase main
 # 3. git rebase --continue
 
 # Switch to main and merge (fast-forward)
-git checkout main
+git switch main
 git merge feature-branch
 ```
 
@@ -751,24 +766,24 @@ git merge feature-branch
 
 ```bash
 # Create feature branch
-git checkout -b feature
-echo "feature" > feature.txt
-git add feature.txt
+git switch -c feature-rebase
+echo "feature" > rebase-demo.txt
+git add rebase-demo.txt
 git commit -m "Add feature"
 
 # Main branch moves ahead
-git checkout main
-echo "main update" > main.txt
-git add main.txt
+git switch main
+echo "main update" > main-update.txt
+git add main-update.txt
 git commit -m "Update main"
 
 # Rebase feature onto main
-git checkout feature
+git switch feature-rebase
 git rebase main
 
 # Now merge (will be fast-forward)
-git checkout main
-git merge feature
+git switch main
+git merge feature-rebase
 
 # Result: Linear history
 git log --oneline --graph
@@ -818,16 +833,16 @@ git rebase --abort
 
 ### Advantages
 
-✅ Linear, clean history
-✅ Easier to follow
-✅ No merge commits
-✅ Clear chronological order
+- Linear, clean history
+- Easier to follow
+- No merge commits
+- Clear chronological order
 
 ### Disadvantages
 
-❌ Rewrites history (dangerous on shared branches)
-❌ More complex conflicts
-❌ Can confuse team members
+- Rewrites history (dangerous on shared branches)
+- More complex conflicts
+- Can confuse team members
 
 ### ⚠️ Golden Rule of Rebase
 
@@ -847,8 +862,8 @@ git rebase main
 **Dangerous:**
 ```bash
 # Don't rebase shared branches!
-git checkout main
-git rebase feature  # ❌ BAD if main is shared
+git switch main
+git rebase feature  # BAD if main is shared
 ```
 
 ---
@@ -856,27 +871,27 @@ git rebase feature  # ❌ BAD if main is shared
 ## When to Use Each Merge Strategy
 
 ### Use Fast-Forward When:
-- ✅ Main branch hasn't changed
-- ✅ Simple linear history desired
-- ✅ No need to preserve branch context
+- Main branch hasn't changed
+- Simple linear history desired
+- No need to preserve branch context
 
 ### Use Three-Way Merge When:
-- ✅ Both branches have new commits
-- ✅ Want to preserve branch history
-- ✅ Working in team environment
-- ✅ Default, safest option
+- Both branches have new commits
+- Want to preserve branch history
+- Working in team environment
+- Default, safest option
 
 ### Use Squash Merge When:
-- ✅ Feature has many small commits
-- ✅ Want clean main branch history
-- ✅ Individual commit history not important
-- ✅ Final result more important than steps
+- Feature has many small commits
+- Want clean main branch history
+- Individual commit history not important
+- Final result more important than steps
 
 ### Use Rebase When:
-- ✅ Working alone on feature branch
-- ✅ Want linear history
-- ✅ Before merging to clean up
-- ✅ Keeping feature branch updated
+- Working alone on feature branch
+- Want linear history
+- Before merging to clean up
+- Keeping feature branch updated
 
 ---
 
@@ -936,7 +951,7 @@ More normal content
 ### Step 1: Attempt Merge
 
 ```bash
-git checkout main
+git switch main
 git merge feature-branch
 
 # Output:
@@ -1015,7 +1030,7 @@ git status
 git commit
 
 # Git opens editor with default message:
-# "Merge branch 'feature' into main"
+# "Merge branch 'feature'"
 
 # Save and close
 ```
@@ -1035,7 +1050,7 @@ cat file.txt
 ```bash
 # ===== Setup =====
 # Create repo
-git init conflict-demo
+git init -b main conflict-demo
 cd conflict-demo
 
 # Create file on main
@@ -1044,7 +1059,7 @@ git add file.txt
 git commit -m "Initial commit"
 
 # Create feature branch
-git checkout -b feature
+git switch -c feature
 
 # Modify file in feature
 echo "Line 2 from feature" >> file.txt
@@ -1052,7 +1067,7 @@ git add file.txt
 git commit -m "Add line in feature"
 
 # Switch to main and modify same file
-git checkout main
+git switch main
 echo "Line 2 from main" >> file.txt
 git add file.txt
 git commit -m "Add line in main"
@@ -1098,7 +1113,7 @@ git config --global merge.tool vimdiff
 # or
 git config --global merge.tool meld
 # or
-git config --global merge.tool code  # VS Code
+git config --global merge.tool vscode  # VS Code (check: git mergetool --tool-help)
 
 # When conflict occurs
 git mergetool
@@ -1231,4 +1246,158 @@ git merge feature
 
 ---
 
-*Continue to Part 3 for Stashing, Resetting, Reflog, and Remote Operations*
+# Lab 2: Four Ways to Integrate (75 min)
+
+**Outcomes:** LO2.1 to LO2.5. For each task, **draw the commit graph first**, then compare it with `git log --oneline --graph --all`.
+
+### Setup
+
+```bash
+git init -b main lab2
+cd lab2
+printf 'Soup\nPasta\n' > menu.txt
+git add menu.txt
+git commit -m "Add menu"
+```
+
+### Task 1: Fast-Forward
+
+Create the branch `drinks`, add and commit `drinks.txt`, and merge it into `main`. How many commits does `main` have?
+
+### Task 2: Three-Way Merge
+
+Create `desserts` and commit `desserts.txt` there. Switch to `main` and commit `prices.txt`. Merge `desserts`. How many commits does `main` have now?
+
+### Task 3: Conflict
+
+Create `vegan` and change `Pasta` to `Vegan pasta`. On `main`, change `Pasta` to `Fresh pasta`. Merge `vegan`, so that the menu offers `Fresh vegan pasta`.
+
+### Task 4: Rebase
+
+Create `hours` and commit `hours.txt`. On `main`, commit `address.txt`. Rebase `hours` onto `main`, then merge it. Compare the ID of the `hours` commit before and after the rebase.
+
+### Task 5: Decide
+
+Which strategy would you choose, and why?
+
+- a) A branch with 14 commits such as "wip" and "fix typo", implementing one feature.
+- b) A long-lived branch that three colleagues share, which must receive the latest `main`.
+- c) Your own unpublished branch with two clean commits, in a project that wants linear history.
+
+<details>
+<summary>Solutions</summary>
+
+**Task 1**
+
+```bash
+git switch -c drinks
+echo "Water" > drinks.txt
+git add drinks.txt
+git commit -m "Add drinks"
+git switch main
+git merge drinks                # Fast-forward
+git rev-list --count main       # 2
+```
+
+`main` had not moved, so Git only moved the branch name. No merge commit was needed.
+
+**Task 2**
+
+```bash
+git switch -c desserts
+echo "Cake" > desserts.txt
+git add desserts.txt
+git commit -m "Add desserts"
+git switch main
+echo "Soup 5.00" > prices.txt
+git add prices.txt
+git commit -m "Add prices"
+git merge desserts -m "Merge desserts"
+git rev-list --count main       # 5
+```
+
+Two earlier commits, one on each side, and the merge commit make five.
+
+**Task 3**
+
+```bash
+git switch -c vegan
+printf 'Soup\nVegan pasta\n' > menu.txt
+git commit -am "Offer vegan pasta"
+git switch main
+printf 'Soup\nFresh pasta\n' > menu.txt
+git commit -am "Offer fresh pasta"
+git merge vegan                 # CONFLICT
+git diff                        # Shows both sides
+printf 'Soup\nFresh vegan pasta\n' > menu.txt
+git add menu.txt
+git commit -m "Merge vegan, combine both pasta changes"
+```
+
+Both sides changed the same line since their common ancestor, so Git needs a decision. The result here matches neither side, which is normal: a resolution must satisfy the intention of both changes.
+
+**Task 4**
+
+```bash
+git switch -c hours
+echo "10-18" > hours.txt
+git add hours.txt
+git commit -m "Add opening hours"
+git rev-parse --short HEAD      # ID before
+git switch main
+echo "Main Street 1" > address.txt
+git add address.txt
+git commit -m "Add address"
+git switch hours
+git rebase main
+git rev-parse --short HEAD      # Different ID
+git switch main
+git merge hours                 # Fast-forward
+```
+
+The ID changes because the commit has a new parent. It is a new commit with the same change, which is why published commits should not be rebased.
+
+**Task 5.** (a) Squash merge: the intermediate commits have no value, and one commit describes the feature. (b) Merge: rebasing would replace commits that colleagues already use. (c) Rebase, then fast-forward: nobody depends on the commits, and the history stays linear. Other answers are acceptable if they consider who uses the commits and what the history should show.
+
+</details>
+
+---
+
+# Self-Assessment for Part 2
+
+1. What is a branch, technically? Why is it cheap to create one?
+2. When does `git merge` create a merge commit, and when does it not?
+3. Two people change different lines, far apart, in the same file. Is there a conflict?
+4. Git merges two branches without conflict. Is the result guaranteed to work?
+5. You are in detached `HEAD` state with two new commits. How do you keep them?
+6. State the golden rule of rebasing and the reason for it.
+7. During a merge, what do the parts above and below `=======` represent? How does this differ during a rebase?
+8. `git branch -d feature` refuses to delete the branch. What does this tell you, and what should you check?
+9. You started a merge, and the conflicts are overwhelming. How do you return to the previous state?
+
+<details>
+<summary>Show answers</summary>
+
+1. A movable name for one commit. Creating it writes one small reference and copies no files.
+2. It creates one when both branches have commits that the other lacks, or when you use `--no-ff`. If the current branch is an ancestor of the other, Git fast-forwards.
+3. Normally not. Git combines changes to separate regions. Changes to the same or directly adjacent lines conflict.
+4. No. Git compares text, not meaning. If one branch renames a function while the other adds a call to the old name, the merge is clean but the program breaks. Run the tests after every merge.
+5. Give them a name before you leave: `git switch -c keep-this`. If you have already switched away, find the commit in the reflog and run `git branch keep-this <id>`.
+6. Do not rebase commits that others may have based work on. Rebasing creates replacement commits, so their history and yours diverge.
+7. In a merge, the upper part (`HEAD`) is your current branch and the lower part the branch being merged. In a rebase, your commits are applied on top of the other branch. The upper part is therefore the branch you rebase **onto**, and the lower part is **your own** commit.
+8. The branch has commits that are not in its upstream or your current branch. Check with `git log main..feature`. After a squash merge this is expected. Otherwise, `-D` could discard work.
+9. `git merge --abort`.
+
+</details>
+
+## Sources and Further Reading
+
+- Chacon and Straub (2014), [chapter 3, "Git Branching"](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
+- Git project, [gitworkflows](https://git-scm.com/docs/gitworkflows)
+- [Learn Git Branching](https://learngitbranching.js.org), interactive exercises
+
+Full details are in [REFERENCES.md](REFERENCES.md).
+
+---
+
+*Continue to [Part 3: Undoing Changes and Recovery](3-GUIDE-UNDOING-AND-RECOVERY.md)*

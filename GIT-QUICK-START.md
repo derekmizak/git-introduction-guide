@@ -17,10 +17,12 @@ Think of it as "Track Changes" for your entire project!
 
 ## Installation
 
+For all course tools, follow [SETUP.md](SETUP.md). For Git alone:
+
 ### Windows
 1. Download from [git-scm.com](https://git-scm.com)
 2. Run installer with default settings
-3. Open Git Bash or Command Prompt
+3. Open **Git Bash** (not Command Prompt or PowerShell)
 
 ### Mac
 ```bash
@@ -75,15 +77,17 @@ You can do 80% of Git work with just 5 commands:
 ### Step 1: Create a Project
 
 ```bash
-# Create folder
+# Create a folder for the course, and a project in it
+mkdir -p ~/git-course
+cd ~/git-course
 mkdir my-first-project
 cd my-first-project
 
 # Initialize Git
-git init
+git init -b main
 ```
 
-✅ You now have a Git repository!
+You now have a Git repository!
 
 ### Step 2: Create a File
 
@@ -110,13 +114,15 @@ Untracked files:
 git add README.md
 ```
 
+**Windows:** the message "LF will be replaced by CRLF" is information about line endings, not an error. [SETUP.md](SETUP.md#step-4-configure-git) explains it.
+
 ### Step 5: Commit (Save Snapshot)
 
 ```bash
 git commit -m "Add README file"
 ```
 
-🎉 You made your first commit!
+You made your first commit!
 
 ### Step 6: View History
 
@@ -167,7 +173,7 @@ Branches let you work on features without affecting your main code.
 
 ```bash
 # Create new branch
-git checkout -b my-feature
+git switch -c my-feature
 
 # Make changes
 echo "New feature" > feature.txt
@@ -179,17 +185,17 @@ git commit -m "Add new feature"
 
 ```bash
 # Switch to main
-git checkout main
+git switch main
 
 # Switch back to feature
-git checkout my-feature
+git switch my-feature
 ```
 
 ### Merge Branch
 
 ```bash
 # Go to main
-git checkout main
+git switch main
 
 # Merge feature
 git merge my-feature
@@ -204,6 +210,7 @@ git merge my-feature
 1. Create account on [github.com](https://github.com)
 2. Create new repository
 3. Copy the repository URL
+4. Sign in from the command line: see [section 28](5-GUIDE-GITHUB-STEP-BY-STEP.md#28-account-and-authentication). GitHub does not accept your account password for `git push`
 
 ### Connect Local to GitHub
 
@@ -222,7 +229,7 @@ git push -u origin main
 git pull
 
 # Work on feature
-git checkout -b new-feature
+git switch -c new-feature
 # ... make changes ...
 git add .
 git commit -m "Add feature"
@@ -239,7 +246,7 @@ git push origin new-feature
 
 ### Starting
 ```bash
-git init                 # Start new repository
+git init -b main        # Start new repository
 git clone <url>         # Copy remote repository
 ```
 
@@ -255,8 +262,8 @@ git log --oneline       # View history
 ### Branching
 ```bash
 git branch              # List branches
-git checkout -b <n>     # Create & switch branch
-git checkout <n>        # Switch branch
+git switch -c <name>    # Create & switch branch
+git switch <name>       # Switch branch
 git merge <branch>      # Merge branch
 ```
 
@@ -281,7 +288,7 @@ git reset HEAD~1        # Undo last commit
 
 ```bash
 mkdir my-project && cd my-project
-git init
+git init -b main
 echo "# My Project" > README.md
 git add README.md
 git commit -m "Initial commit"
@@ -291,7 +298,7 @@ git commit -m "Initial commit"
 
 ```bash
 # Create feature branch
-git checkout -b experiment
+git switch -c experiment
 
 # Try something
 echo "test" > test.txt
@@ -299,11 +306,12 @@ git add test.txt
 git commit -m "Experimental feature"
 
 # If it works, merge it
-git checkout main
+git switch main
 git merge experiment
 
-# If it doesn't, delete branch
-git branch -d experiment
+# If it doesn't, switch to main and delete the unmerged branch
+git switch main
+git branch -D experiment
 ```
 
 ### Scenario 3: Syncing with GitHub
@@ -345,23 +353,24 @@ git commit -m "Save work"
 ### Problem: "Accidentally committed wrong file"
 **Solution:**
 ```bash
-git reset HEAD~1        # Undo commit
-git restore <file>      # Discard changes
-# Fix and commit again
+# Only if you have not pushed yet
+git reset --soft HEAD~1         # Undo commit, keep changes staged
+git restore --staged <file>     # Unstage the wrong file
+git commit -m "Correct commit"  # Commit the rest
 ```
 
 ---
 
 ## Important Tips
 
-### DO ✅
+### DO
 - Commit often (small, focused commits)
 - Write clear commit messages
 - Use branches for features
 - Pull before starting work
 - Push regularly
 
-### DON'T ❌
+### DON'T
 - Commit broken code
 - Write vague messages ("fixed stuff")
 - Work directly on main branch
@@ -401,12 +410,9 @@ feature:  C ----
 3. **Collaborate**: Push to GitHub and invite someone
 4. **Learn More**: Read the complete Git guide
 
-### Recommended Learning Path:
+### Recommended Learning Path
 
-**Week 1:** Practice basic workflow (init, add, commit)
-**Week 2:** Master branches and merging
-**Week 3:** Learn GitHub and pull requests
-**Week 4:** Advanced features (stashing, reset, reflog)
+Follow the [12-week plan](README.md#suggested-12-week-plan), which starts with [Part 1](1-GUIDE-FUNDAMENTALS.md).
 
 ---
 
@@ -417,14 +423,14 @@ feature:  C ----
 │         ESSENTIAL GIT COMMANDS               │
 ├─────────────────────────────────────────────┤
 │                                              │
-│ Start:      git init                         │
+│ Start:      git init -b main                 │
 │ Status:     git status                       │
 │ Stage:      git add <file>                   │
 │ Commit:     git commit -m "message"          │
 │ History:    git log --oneline                │
 │                                              │
-│ Branch:     git checkout -b <n>           │
-│ Switch:     git checkout <n>              │
+│ Branch:     git switch -c <name>             │
+│ Switch:     git switch <name>                │
 │ Merge:      git merge <branch>               │
 │                                              │
 │ Remote:     git remote add origin <url>      │
@@ -441,10 +447,12 @@ feature:  C ----
 Try this 10-minute exercise:
 
 ```bash
-# 1. Create project
+# 1. Create project (outside your first one)
+mkdir -p ~/git-course
+cd ~/git-course
 mkdir git-practice
 cd git-practice
-git init
+git init -b main
 
 # 2. Create files
 echo "Hello" > hello.txt
@@ -458,7 +466,7 @@ git add world.txt
 git commit -m "Add world"
 
 # 4. Create branch
-git checkout -b feature
+git switch -c feature
 
 # 5. Make change on branch
 echo "Feature" > feature.txt
@@ -466,7 +474,7 @@ git add feature.txt
 git commit -m "Add feature"
 
 # 6. Merge to main
-git checkout main
+git switch main
 git merge feature
 
 # 7. View history
@@ -478,8 +486,8 @@ git log --oneline --graph --all
 ## Resources
 
 **Need More Help?**
-- Read the complete guide (COMPLETE-GIT-GUIDE-FULL.md)
-- Check the cheat sheet (GIT-CHEAT-SHEET.md)
+- Read the complete guide (start with [Part 1: Fundamentals](1-GUIDE-FUNDAMENTALS.md))
+- Check the [cheat sheet](GIT-CHEAT-SHEET.md)
 - Visit [git-scm.com](https://git-scm.com/doc)
 
 **Interactive Learning:**
@@ -490,7 +498,7 @@ git log --oneline --graph --all
 
 ---
 
-## 🎉 Congratulations!
+## Congratulations!
 
 You now know enough Git to:
 - Track your project's history

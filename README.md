@@ -1,429 +1,126 @@
-# 📚 Complete Git Learning Package - Index
+# Git and GitHub: A Step-by-Step Course
 
-## Welcome!
+A self-contained course that takes students from their first commit to reviewed, tested and secure collaboration on GitHub. It was originally based on the Cloud Platform Development Week 4 lectures.
 
-This is a comprehensive Git learning package based on your Cloud Platform Development Week 4 lectures, expanded with practical examples, exercises, and best practices.
+**Audience:** first or second year undergraduates, or anyone new to Git. No previous experience with version control is needed. You should be able to open a terminal, change directory and edit a text file.
 
----
-
-## What's Included
-
-### **Main Learning Materials** (Read in Order)
-
-**Part 1: COMPREHENSIVE-GIT-GUIDE-PART1.md** (60 pages)
-- Fundamentals: Getting Started, Git Areas, Working with Files, Viewing History
-- Perfect starting point for beginners
-
-**Part 2: COMPREHENSIVE-GIT-GUIDE-PART2.md** (55 pages)
-- Branching & Merging: Branches, HEAD, Merge Strategies, Resolving Conflicts
-- Essential for team collaboration
-
-**Part 3: COMPREHENSIVE-GIT-GUIDE-PART3.md** ✨ (95 pages - RECENTLY UPDATED)
-- Advanced Local Ops: Stashing, Reset/Revert, Reflog, Diverged Branches, Recovery
-- Includes new sections on handling real-world scenarios
-
-**Part 4: COMPREHENSIVE-GIT-GUIDE-PART4.md** (50 pages)
-- Remote & Collaboration: Remotes, Push/Pull, PRs, Workflows, Best Practices
-- Complete guide to working with teams
-
-### **Quick Reference Materials**
-
-**GIT-QUICK-START.md**
-- Fast introduction for beginners
-- Essential commands only
-- Get started in 15 minutes
-
-**GIT-CHEAT-SHEET.md**
-- One-page command reference
-- Quick lookup for common tasks
-- Printable format
-
-### **Practice Materials** ✨ NEW
-
-**ADVANCED-GIT-EXERCISES.md**
-   - 10 comprehensive hands-on exercises
-   - Real-world scenarios and challenges
-   - Covers all advanced topics
-   - Includes answer keys and solutions
-   - Bonus exercises (Git hooks, worktrees, etc.)
+**Study time:** about 50 to 60 hours, including exercises and the project. This is a planning estimate, so adapt it to your timetable.
 
 ---
 
-## 🎯 How to Use This Package
+## Course Learning Outcomes
 
-### Option 1: Complete Learning Path (Recommended for Students)
-```
-1. Read part files sequentially (Part 1 → Part 2 → Part 3 → Part 4)
-2. Complete ADVANCED-GIT-EXERCISES.md for hands-on practice
-3. Reference GIT-CHEAT-SHEET.md as needed
-```
+On successful completion, you will be able to:
 
-### Option 2: Quick Start
-```
-1. Read GIT-QUICK-START.md first
-2. Practice with your project
-3. Dive into specific parts for detailed explanations
-```
+| | Outcome | Taught in | Assessed by |
+|---|---|---|---|
+| **CO1** | Explain Git's model of snapshots, references and areas | Parts 1, 6 | Practice test, project |
+| **CO2** | Record work as focused commits with informative messages | Parts 1, 4 | Project |
+| **CO3** | Use branches, integrate changes and resolve conflicts | Parts 2, 3 | Practice test, project |
+| **CO4** | Diagnose mistakes and recover from them safely | Part 3 | Practice test, report |
+| **CO5** | Synchronise with remotes and apply a team workflow | Parts 4, 5 | Project |
+| **CO6** | Collaborate on GitHub through issues, reviews and automated checks | Part 5 | Project |
+| **CO7** | Protect repositories, credentials and workflows | Part 7 | Project |
+| **CO8** | Evaluate workflows and practices, supported by evidence | Parts 4 to 7 | Report |
 
-### Option 3: Reference Lookup
-```
-1. Keep GIT-CHEAT-SHEET.md handy
-2. Use part files for detailed explanations
-3. Search specific parts using table of contents
-```
+Each part begins with detailed outcomes and ends with self-assessment questions and answers.
 
 ---
 
-## 📖 Content Overview
+## Course Materials
 
-### Part 1: Fundamentals (60 pages)
-**What You'll Learn:**
-- What is Git and why use it
-- Installation and configuration  
-- Basic workflow (add, commit, status)
-- Understanding Git areas (working, staging, repository)
-- The .gitignore file
-- Viewing history
-
-**Key Commands:** `git init`, `git add`, `git commit`, `git status`, `git log`
-
----
-
-### Part 2: Branching and Advanced Operations (55 pages)
-**What You'll Learn:**
-- Creating and managing branches
-- Understanding HEAD and detached HEAD state
-- Merge strategies (fast-forward, three-way, squash, rebase)
-- Resolving merge conflicts step-by-step
-
-**Key Commands:** `git branch`, `git checkout`, `git merge`, `git rebase`
+| File | Content | Practice included |
+|---|---|---|
+| [SETUP.md](SETUP.md) | Installation and configuration on Windows and macOS | Installation check |
+| [GIT-QUICK-START.md](GIT-QUICK-START.md) | First contact with Git in 15 minutes | One guided exercise |
+| [Part 1: Fundamentals](1-GUIDE-FUNDAMENTALS.md) | Areas, commits, `.gitignore`, history | Lab 1, questions |
+| [Part 2: Branching and Merging](2-GUIDE-BRANCHING-AND-MERGING.md) | Branches, `HEAD`, merging, rebasing, conflicts | Lab 2, questions |
+| [Part 3: Undoing Changes and Recovery](3-GUIDE-UNDOING-AND-RECOVERY.md) | Stash, reset, revert, reflog, bisect, diverged branches, recovery | Lab 3, questions |
+| [Part 4: Remotes and Collaboration](4-GUIDE-REMOTES-AND-COLLABORATION.md) | Remotes, pull requests, workflows, troubleshooting | Four exercises, questions |
+| [Part 5: GitHub Step by Step](5-GUIDE-GITHUB-STEP-BY-STEP.md) | Sign-in, issues, reviews, Actions, rulesets, forks | Labs 5A to 5D, questions |
+| [Part 6: Git Internals and Further Tools](6-GUIDE-GIT-INTERNALS.md) | Object model, tags, worktrees, large files, submodules | Lab 6, questions |
+| [Part 7: Security Best Practices and Tools](7-GUIDE-SECURITY-BEST-PRACTICES.md) | Secrets, scanning, dependencies, hardening, signing | Lab 7, questions |
+| [ADVANCED-GIT-EXERCISES.md](ADVANCED-GIT-EXERCISES.md) | Ten connected exercises and a hook exercise | Full answers |
+| [PRACTICE-PULL-REQUESTS.md](PRACTICE-PULL-REQUESTS.md) | Review, merge and repair real branches in this repository | Four exercises, questions |
+| [ASSESSMENT.md](ASSESSMENT.md) | Practice test with solutions, project brief, marking rubric | |
+| [GIT-CHEAT-SHEET.md](GIT-CHEAT-SHEET.md) | Command reference | |
+| [REFERENCES.md](REFERENCES.md) | Books, research papers, documentation | |
 
 ---
 
-### Part 3: Advanced Local Operations (95 pages) ✨ RECENTLY UPDATED
-**What You'll Learn:**
-- Stashing work temporarily
-- Resetting vs reverting changes (with detailed real-world scenarios)
-- Using git reflog as safety net
-- **NEW:** Handling diverged branches (fetch vs pull, merge vs rebase strategies)
-- **NEW:** Recovering from accidental pushes (sensitive data, broken code, wrong branch)
-- Navigating through history
-- Finding bugs with git bisect
-- **NEW:** Force push safely with --force-with-lease
+## Suggested 12-Week Plan
 
-**Key Commands:** `git stash`, `git reset`, `git revert`, `git reflog`, `git bisect`, `git fetch`, `git pull --rebase`, `git push --force-with-lease`, `git filter-repo`
+Parts 4 and 5 are interleaved, because Part 4 explains remotes and Part 5 applies them on GitHub.
 
----
-
-### Part 4: Remote Repositories and Collaboration (50 pages)
-**What You'll Learn:**
-- Working with remote repositories
-- Push, pull, and fetch operations
-- Pull requests and code review
-- Collaboration workflows (feature branch, gitflow, forking)
-- Best practices and troubleshooting
-
-**Key Commands:** `git push`, `git pull`, `git fetch`, `git remote`, `git clone`
+| Week | Read | Do |
+|---|---|---|
+| 1 | Setup; Quick Start; Part 1, sections 1-4 | Quick Start exercise |
+| 2 | Part 1, sections 5-6 | Lab 1 |
+| 3 | Part 2, sections 7-8 | Part 4, section 25, Exercises 1 and 2 |
+| 4 | Part 2, sections 9-10 | Lab 2; Part 4, section 25, Exercise 3 |
+| 5 | Part 4, sections 17-19; Part 5, sections 27-29 | Lab 5A, steps 1 and 2; Part 4, section 25, Exercise 4 |
+| 6 | Part 5, sections 30-34; Part 4, sections 20-21 | Finish Lab 5A; Labs 5B to 5D; practice pull requests; **start project** |
+| 7 | Part 7 | Lab 7 |
+| 8 | Part 3, sections 11-14 | Lab 3; Advanced Exercises 1-3 |
+| 9 | Part 3, sections 15-16 | Advanced Exercises 4-9 |
+| 10 | Part 6 | Lab 6 |
+| 11 | Part 4, sections 22-24 | Advanced Exercise 10; practice test |
+| 12 | Revision | **Submit project** |
 
 ---
 
-## 🎓 Learning Path
+## How to Study
 
-### Week 1-2: Git Fundamentals
-- Read Part 1
-- Practice: Create repo, make commits, use .gitignore
-- Exercise: Build a small project with version control
+1. **Type the commands** instead of copying them. Read the output each time.
+2. **Predict before you press Enter.** If the result surprises you, you have found something to learn.
+3. **Answer questions in writing** before you open the answers.
+4. **Use a practice repository.** Never experiment on work you cannot afford to lose. Begin each new lab with `cd ~/git-course` (see [SETUP.md, step 6](SETUP.md#step-6-create-a-course-folder)), so that you do not create one repository inside another.
+5. **When stuck**, run `git status` first. It usually names the next step.
 
-### Week 3-4: Branching and Merging
-- Read Part 2
-- Practice: Create branches, merge features, resolve conflicts
-- Exercise: Simulate team development with multiple branches
+Answers are collapsed on GitHub: click the heading to open them. Plain text editors display them directly, so scroll with care.
 
-### Week 5-6: Advanced Operations
-- Read Part 3
-- Practice: Stashing, resetting, using reflog
-- Exercise: Recover from mistakes, navigate history
+## Requirements
 
-### Week 7-8: Remote Collaboration
-- Read Part 4
-- Practice: Push to GitHub, create pull requests
-- Exercise: Contribute to open source or team project
+- Git **2.28 or later** (check with `git --version`). Individual features that need a newer version are marked.
+- **Windows** 10 or 11 with **Git Bash**, or **macOS** with Terminal. The same commands work in both.
+- A text editor, and Python 3.9 or later for the examples in Parts 5 and 7.
+- A free GitHub account from week 5. The GitHub CLI (`gh`) is recommended.
+- Gitleaks for Lab 7.
+
+[SETUP.md](SETUP.md) installs and checks everything on both systems.
 
 ---
 
-## 💡 Study Tips
+## Quick Answers
 
-### For Complete Beginners
-1. Start with GIT-QUICK-START.md
-2. Read Part 1 slowly and carefully
-3. Type every command yourself
-4. Create a practice repository
-5. Make mistakes and learn from them!
+| Problem | Go to |
+|---|---|
+| I need to undo something | [Section 12, Resetting and Reverting](3-GUIDE-UNDOING-AND-RECOVERY.md#12-resetting-and-reverting) |
+| I lost commits or deleted a branch | [Section 13, Git Reflog](3-GUIDE-UNDOING-AND-RECOVERY.md#13-git-reflog) |
+| I have a merge conflict | [Section 10, Resolving Conflicts](2-GUIDE-BRANCHING-AND-MERGING.md#10-resolving-conflicts) |
+| My push was rejected | [Section 15, Handling Diverged Branches](3-GUIDE-UNDOING-AND-RECOVERY.md#15-handling-diverged-branches) |
+| GitHub does not accept my password | [Section 28, Account and Authentication](5-GUIDE-GITHUB-STEP-BY-STEP.md#28-account-and-authentication) |
+| I pushed a password or key | **Revoke it now**, then read [Section 44, Responding to a Leak](7-GUIDE-SECURITY-BEST-PRACTICES.md#44-responding-to-a-leak) |
+| Something else went wrong | [Section 24, Troubleshooting Guide](4-GUIDE-REMOTES-AND-COLLABORATION.md#24-troubleshooting-guide) |
 
-### For Intermediate Users
-1. Skim Part 1 (review basics)
-2. Focus on Parts 2-3 (branching, conflicts)
-3. Study Part 4 (collaboration)
-4. Practice workflows with team
+## ⚠️ Commands to Use with Care
 
-### For Reference
-1. Keep GIT-CHEAT-SHEET.md handy
-2. Use Table of Contents in each part to find topics
-3. Search the specific part file you need
-4. Use ADVANCED-GIT-EXERCISES.md for practice
+| Command | Risk |
+|---|---|
+| `git reset --hard`, `git restore <file>` | Discards uncommitted changes, which Git cannot recover |
+| `git clean -fd` | Deletes untracked files; preview with `git clean -nd` |
+| `git push --force` | Can remove other people's commits; prefer `--force-with-lease` |
+| `git rebase`, `git commit --amend` | Replaces commits; use only on work that others do not depend on |
 
----
+## Four Rules to Remember
 
-## 🛠️ Practical Exercises
-
-Each section includes:
-- **Hands-on examples** - Copy and run commands
-- **Practice exercises** - Build skills
-- **Real-world scenarios** - Apply knowledge
-- **Challenge projects** - Test understanding
-
-### Exercise Categories:
-
-**Basic (Part 1):**
-- Creating repositories
-- Making commits
-- Managing files
-- Viewing history
-
-**Intermediate (Parts 2-3):**
-- Branch workflows
-- Merging strategies
-- Conflict resolution
-- History navigation
-
-**Advanced (Part 4):**
-- Remote collaboration
-- Pull requests
-- Team workflows
-- Open source contribution
+1. Commit small, focused changes, and explain why in the message.
+2. Never rewrite history that others already use.
+3. Never commit secrets or personal data.
+4. Work on a branch, and let someone review it.
 
 ---
 
-## 📊 Quick Reference Tables
+## License
 
-### Git Command Categories
-
-| Category | Commands |
-|----------|----------|
-| **Setup** | init, clone, config |
-| **Basic** | add, commit, status, diff, log |
-| **Branching** | branch, checkout, merge, rebase |
-| **Sharing** | push, pull, fetch, remote |
-| **Undoing** | restore, reset, revert, clean |
-| **Advanced** | stash, reflog, bisect, cherry-pick |
-
-### When to Use What
-
-| Scenario | Command | Why |
-|----------|---------|-----|
-| Start new project | `git init` | Creates repository |
-| Copy remote project | `git clone` | Downloads full repo |
-| Save changes | `git commit` | Creates snapshot |
-| Try new feature | `git checkout -b` | Creates branch |
-| Combine work | `git merge` | Brings changes together |
-| Share changes | `git push` | Updates remote |
-| Get updates | `git pull` | Fetches and merges |
-| Undo mistake | `git reflog` + `git reset` | Recovers commits |
-
----
-
-## 🔍 Finding Information
-
-### By Topic
-Use the table of contents in each part file
-
-### By Command
-Search for the command name in the relevant part (e.g., "git merge" in Part 2)
-
-### By Problem
-Check Part 4: Troubleshooting Guide and Best Practices
-
-### By Example
-Look for code blocks throughout each part
-
----
-
-## ⚠️ Important Notes
-
-### Safe vs Dangerous Commands
-
-**✅ SAFE (Can be undone):**
-- `git add`
-- `git commit`
-- `git branch`
-- `git merge` (conflicts can be resolved)
-- `git stash`
-
-**⚠️ USE CAREFULLY:**
-- `git reset --hard` (loses uncommitted work)
-- `git push --force` (rewrites remote history)
-- `git clean -fd` (deletes untracked files)
-- Rebase on shared branches
-
-### Golden Rules
-
-1. **Commit often** - Small, focused commits
-2. **Never rewrite pushed history** - Others depend on it
-3. **Pull before push** - Stay synchronized
-4. **Use branches** - Keep main stable
-5. **Write good messages** - Future you will thank you
-
----
-
-## 📚 Additional Resources
-
-### Official Documentation
-- **Git Website**: https://git-scm.com
-- **Pro Git Book**: https://git-scm.com/book (Free online)
-- **Git Documentation**: https://git-scm.com/doc
-
-### Interactive Learning
-- **Learn Git Branching**: https://learngitbranching.js.org
-- **Git Exercises**: https://gitexercises.fracz.com
-- **Visualizing Git**: https://git-school.github.io/visualizing-git/
-
-
----
-
-## 🎯 Learning Outcomes
-
-After completing this guide, you will be able to:
-
-✅ Initialize and configure Git repositories
-✅ Make commits with good practices
-✅ Create and manage branches effectively
-✅ Merge branches and resolve conflicts
-✅ Use stashing for temporary work storage
-✅ Recover from mistakes using reflog
-✅ Navigate through project history
-✅ **NEW:** Handle diverged branches with confidence (merge vs rebase)
-✅ **NEW:** Recover from accidental pushes (including sensitive data)
-✅ **NEW:** Use force push safely with --force-with-lease
-✅ Work with remote repositories
-✅ Collaborate using pull requests
-✅ Apply professional workflows
-✅ Troubleshoot common Git problems
-✅ Use Git confidently in team projects
-✅ **NEW:** Complete advanced hands-on exercises
-
----
-
-## 🚀 Getting Started NOW
-
-### Absolute Beginner?
-```bash
-# 1. Install Git
-# Download from: https://git-scm.com
-
-# 2. Configure Git
-git config --global user.name "Your Name"
-git config --global user.email "your.email@example.com"
-
-# 3. Create first repository
-mkdir my-first-repo
-cd my-first-repo
-git init
-
-# 4. Make first commit
-echo "Hello Git!" > README.md
-git add README.md
-git commit -m "My first commit"
-
-# 5. View history
-git log
-
-# 🎉 Congratulations! You're using Git!
-```
-
-### Already Know Basics?
-Jump to Part 2 (Branching) or Part 4 (Remote Collaboration)
-
-### Need Quick Reference?
-Open GIT-CHEAT-SHEET.md
-
----
-
-## 📞 Support
-
-### If You're Stuck:
-1. Check Part 4: Troubleshooting Guide and Best Practices
-2. Search the relevant part file for your problem
-3. Use `git status` to see current state
-4. Try `git reflog` if you think you lost something
-5. Remember: Git has safety nets!
-
-### Common Questions:
-
-**Q: I deleted something by mistake!**
-A: Check Part 3, Section 13 (Git Reflog) - nothing is truly lost!
-
-**Q: I have merge conflicts, help!**
-A: See Part 2, Section 10 (Resolving Conflicts) - step-by-step guide
-
-**Q: What command do I need?**
-A: Check GIT-CHEAT-SHEET.md for quick reference
-
-**Q: How do I...?**
-A: Search the relevant part file or check its table of contents
-
----
-
-## 🎊 Final Words
-
-Git might seem complex at first, but with practice, it becomes second nature. This comprehensive guide is designed to be your companion throughout your Git journey.
-
-**Remember:**
-- Everyone struggles with Git initially
-- Mistakes are learning opportunities
-- Practice makes perfect
-- The Git community is helpful
-- You've got this! 💪
-
-**Tips for Success:**
-1. Read actively - type commands as you go
-2. Create a practice repository
-3. Make mistakes in safe environment
-4. Review regularly
-5. Teach others (best way to learn!)
-
----
-
-## 📁 File List
-
-```
-git-learning-package/
-├── README.md (this file)
-├── COMPREHENSIVE-GIT-GUIDE-PART1.md (60 pages - fundamentals)
-├── COMPREHENSIVE-GIT-GUIDE-PART2.md (55 pages - branching)
-├── COMPREHENSIVE-GIT-GUIDE-PART3.md ✨ (95 pages - advanced + NEW sections)
-├── COMPREHENSIVE-GIT-GUIDE-PART4.md (50 pages - remote/collab)
-├── ADVANCED-GIT-EXERCISES.md ✨ NEW (30 pages - 10 exercises)
-├── GIT-QUICK-START.md (5 pages - fast intro)
-└── GIT-CHEAT-SHEET.md (2 pages - command reference)
-```
-
-**Total: 260+ pages of comprehensive Git content!**
-
----
-
-## ✨ Start Your Git Journey Today!
-
-Pick your starting point:
-- **Complete Beginner**: Start with GIT-QUICK-START.md, then Part 1
-- **Learning Path**: Read Parts 1 → 2 → 3 → 4 sequentially
-- **Quick Reference**: Use GIT-CHEAT-SHEET.md
-- **Hands-On Practice**: Complete ADVANCED-GIT-EXERCISES.md
-- **Teaching**: Share this package with students
-
-**Happy Git-ting! 🚀**
-
----
-
-*This guide is based on Cloud Platform Development Week 4 lectures and expanded with comprehensive examples, exercises, and best practices for complete Git mastery.*
-
-*Version 1.0 - Created for students to have complete Git reference materials*
+See [LICENSE](LICENSE).

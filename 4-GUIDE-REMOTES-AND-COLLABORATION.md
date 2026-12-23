@@ -1,13 +1,25 @@
 # Complete Git Guide for Students - PART 4
-## Remote Repositories, Collaboration, Best Practices, and Reference
+## Remotes and Collaboration
 
 ---
 
-# PART 4: REMOTE REPOSITORIES AND COLLABORATION
+# PART 4: REMOTES AND COLLABORATION
+
+**Before you start:** complete Parts 1 and 2. To sign in to GitHub and publish a repository step by step, continue with [Part 5](5-GUIDE-GITHUB-STEP-BY-STEP.md) after section 19.
+
+## Learning Outcomes
+
+After completing this part you will be able to:
+
+- **LO4.1** Explain the relationship between local, remote and remote-tracking branches.
+- **LO4.2** Use `fetch`, `pull` and `push`, and predict their effect.
+- **LO4.3** Configure remotes and upstream branches.
+- **LO4.4** Compare common team workflows and recommend one for a given team.
+- **LO4.5** Diagnose common Git problems systematically.
 
 ---
 
-# 15. Understanding Remote Repositories
+# 17. Understanding Remote Repositories
 
 ## What is a Remote Repository?
 
@@ -118,13 +130,11 @@ git remote show origin
 
 ---
 
-# 16. Working with Origin
+# 18. Working with Origin
 
 ## What is Origin?
 
-**Origin** is the default name given to a remote repository when you:
-- Clone a repository
-- First add a remote
+**Origin** is the name that `git clone` gives to the repository you cloned from. When you add your first remote yourself, you choose the name, and `origin` is the usual convention.
 
 **Think of it as:** An alias for the full repository URL.
 
@@ -132,7 +142,7 @@ git remote show origin
 
 - **Convenience**: Shorter than typing full URL
 - **Convention**: Standard practice in Git
-- **Default**: Used automatically by many commands
+- **Default**: Used by `git fetch` and others when no upstream is configured
 
 ## Setting Up Origin
 
@@ -151,7 +161,7 @@ git remote -v
 ### When Creating New Repo
 ```bash
 # Initialize local repo
-git init
+git init -b main
 git add .
 git commit -m "Initial commit"
 
@@ -251,7 +261,7 @@ cd repo
 git remote add upstream https://github.com/original/repo.git
 
 # Create feature branch
-git checkout -b new-feature
+git switch -c new-feature
 
 # Make changes and commit
 git add .
@@ -269,7 +279,7 @@ git push origin new-feature
 
 ---
 
-# 17. Push, Pull, and Fetch
+# 19. Push, Pull, and Fetch
 
 ## Understanding the Commands
 
@@ -431,10 +441,10 @@ git push --force-with-lease origin main
 ```
 
 **When to force push:**
-- ✅ On your own feature branch
-- ✅ After rebasing your branch
-- ❌ NEVER on main/master
-- ❌ NEVER on shared branches
+- On your own feature branch
+- After rebasing your branch
+- NEVER on main/master
+- NEVER on shared branches
 
 ### Push All Branches
 ```bash
@@ -469,7 +479,7 @@ cd repo
 git pull origin main
 
 # 2. Create feature branch
-git checkout -b feature-awesome
+git switch -c feature-awesome
 
 # 3. Make changes
 echo "code" > feature.js
@@ -480,11 +490,11 @@ git commit -m "Add awesome feature"
 git push -u origin feature-awesome
 
 # 5. Get updates from main
-git checkout main
+git switch main
 git pull origin main
 
 # 6. Update feature branch
-git checkout feature-awesome
+git switch feature-awesome
 git merge main
 
 # 7. Push updates
@@ -493,7 +503,7 @@ git push
 # 8. Create pull request (on GitHub)
 
 # 9. After merge, cleanup
-git checkout main
+git switch main
 git pull
 git branch -d feature-awesome
 git push origin --delete feature-awesome
@@ -502,8 +512,8 @@ git push origin --delete feature-awesome
 ## Handling Conflicts on Pull
 
 ```bash
-# Try to pull
-git pull origin main
+# Try to pull (--no-rebase = merge if diverged)
+git pull --no-rebase origin main
 
 # If conflicts:
 # 1. Git marks conflicts in files
@@ -565,7 +575,7 @@ git log main..origin/main
 
 ---
 
-# 18. Pull Requests
+# 20. Pull Requests
 
 ## What is a Pull Request?
 
@@ -577,7 +587,7 @@ A **pull request** (PR) is a request to merge your changes into another branch (
 
 ### GitHub Terminology
 - **Pull Request** (GitHub, Gitea)
-- **Merge Request** (GitLab, Gitea)
+- **Merge Request** (GitLab)
 
 Same concept, different names!
 
@@ -586,7 +596,7 @@ Same concept, different names!
 ### Step 1: Create Feature Branch
 ```bash
 # Create and switch to feature branch
-git checkout -b feature-new-login
+git switch -c feature-new-login
 
 # Make changes
 echo "login code" > login.js
@@ -638,7 +648,7 @@ Once approved:
 ### Step 6: Update Local Repository
 ```bash
 # Switch to main
-git checkout main
+git switch main
 
 # Pull merged changes
 git pull origin main
@@ -651,7 +661,7 @@ git branch -d feature-new-login
 
 ### Writing Good PRs
 
-✅ **DO:**
+**DO:**
 - Small, focused changes
 - Clear, descriptive title
 - Detailed description
@@ -660,7 +670,7 @@ git branch -d feature-new-login
 - Test before creating PR
 - Respond to feedback promptly
 
-❌ **DON'T:**
+**DON'T:**
 - Massive changes
 - Vague descriptions
 - Mix unrelated changes
@@ -699,8 +709,8 @@ Closes #123
 
 **Comments:**
 ```
-✅ Good: "Consider using Array.map() here for better readability"
-❌ Bad: "This code is terrible"
+Good: "Consider using Array.map() here for better readability"
+Bad: "This code is terrible"
 ```
 
 ## Draft Pull Requests
@@ -708,16 +718,16 @@ Closes #123
 Create PR early for feedback:
 
 ```bash
-# Create draft PR on GitHub
-# Mark as "Draft" or add "WIP:" to title
+# On GitHub, open the menu next to "Create pull request"
+# and choose "Create draft pull request"
+# A draft cannot be merged until it is marked as ready
 
 # Continue working
 git add .
 git commit -m "More work"
 git push
 
-# Mark as ready when done
-# Remove "WIP:" or mark as "Ready for review"
+# When done, click "Ready for review" on GitHub
 ```
 
 ## Handling PR Conflicts
@@ -726,10 +736,11 @@ If main branch changes while your PR is open:
 
 ```bash
 # Update your branch
-git checkout feature-branch
+git switch feature-branch
 
 # Option 1: Merge main
-git merge main
+git fetch origin
+git merge origin/main
 git push
 
 # Option 2: Rebase on main (cleaner)
@@ -740,7 +751,7 @@ git push --force-with-lease
 
 ---
 
-# 19. Collaboration Workflows
+# 21. Collaboration Workflows
 
 ## Common Git Workflows
 
@@ -786,13 +797,13 @@ bugfix:   E -----
 
 ```bash
 # Feature workflow
-git checkout -b feature/login
+git switch -c feature/login
 # Work on feature
 git commit -am "Add login"
 git push origin feature/login
 # Create PR
 # After merge:
-git checkout main
+git switch main
 git pull
 ```
 
@@ -817,27 +828,27 @@ feature/a: → F1 → F2        F3 → F4
 
 ```bash
 # Feature
-git checkout -b feature/new-feature develop
+git switch -c feature/new-feature develop
 git commit -am "Work"
-git checkout develop
+git switch develop
 git merge --no-ff feature/new-feature
 
 # Release
-git checkout -b release/1.1 develop
+git switch -c release/1.1 develop
 # Prepare release
-git checkout main
+git switch main
 git merge --no-ff release/1.1
 git tag -a v1.1
-git checkout develop
+git switch develop
 git merge --no-ff release/1.1
 
 # Hotfix
-git checkout -b hotfix/1.1.1 main
+git switch -c hotfix/1.1.1 main
 # Fix bug
-git checkout main
+git switch main
 git merge --no-ff hotfix/1.1.1
 git tag -a v1.1.1
-git checkout develop
+git switch develop
 git merge --no-ff hotfix/1.1.1
 ```
 
@@ -868,7 +879,7 @@ git clone https://github.com/you/repo.git
 git remote add upstream https://github.com/original/repo.git
 
 # Create feature branch
-git checkout -b feature
+git switch -c feature
 
 # Work and push to your fork
 git push origin feature
@@ -877,7 +888,7 @@ git push origin feature
 
 # Keep fork updated
 git fetch upstream
-git checkout main
+git switch main
 git merge upstream/main
 git push origin main
 ```
@@ -886,59 +897,59 @@ git push origin main
 
 ### Communication
 
-✅ **DO:**
+**DO:**
 - Communicate before big changes
 - Use clear commit messages
 - Document decisions
 - Share knowledge
 
-❌ **DON'T:**
+**DON'T:**
 - Surprise team with huge changes
 - Work in isolation
 - Assume others know context
 
 ### Branch Management
 
-✅ **DO:**
+**DO:**
 - Use descriptive branch names
 - Delete merged branches
 - Keep branches short-lived
 - Pull main regularly
 
-❌ **DON'T:**
+**DON'T:**
 - Reuse branch names
 - Let branches get stale
 - Work on main directly
 
 ### Code Review
 
-✅ **DO:**
+**DO:**
 - Review promptly
 - Be respectful
 - Test changes
 - Ask questions
 
-❌ **DON'T:**
+**DON'T:**
 - Delay reviews
 - Be dismissive
 - Approve without checking
 
 ### Conflict Prevention
 
-✅ **DO:**
+**DO:**
 - Pull frequently
 - Commit often
 - Communicate
 - Keep changes small
 
-❌ **DON'T:**
+**DON'T:**
 - Go long without pulling
 - Make huge changes
 - Work in isolation
 
 ---
 
-# 20. Best Practices
+# 22. Best Practices
 
 ## Commit Best Practices
 
@@ -969,7 +980,7 @@ Explain what and why, not how.
 
 **Examples:**
 
-✅ **Good:**
+**Good:**
 ```
 Add user authentication feature
 
@@ -980,7 +991,7 @@ Include email verification.
 Fixes #42
 ```
 
-❌ **Bad:**
+**Bad:**
 ```
 Update
 ```
@@ -1030,9 +1041,9 @@ feature/JIRA-123-user-profile
 
 ```bash
 # 1. Create from updated main
-git checkout main
+git switch main
 git pull
-git checkout -b feature/new-feature
+git switch -c feature/new-feature
 
 # 2. Work and commit
 git add .
@@ -1046,7 +1057,7 @@ git merge origin/main
 git push -u origin feature/new-feature
 
 # 5. After merge, delete
-git checkout main
+git switch main
 git pull
 git branch -d feature/new-feature
 git push origin --delete feature/new-feature
@@ -1078,7 +1089,7 @@ node_modules/
 
 Every project should have README.md:
 
-```markdown
+````markdown
 # Project Name
 
 Brief description
@@ -1102,7 +1113,7 @@ Guidelines for contributors
 
 ## License
 MIT
-```
+````
 
 ## Git Configuration
 
@@ -1132,8 +1143,8 @@ git config --global core.editor "code --wait"
 # Default branch
 git config --global init.defaultBranch main
 
-# Auto-correct typos
-git config --global help.autocorrect 1
+# Suggest a correction for mistyped commands and ask before running it
+git config --global help.autocorrect prompt
 
 # Color output
 git config --global color.ui auto
@@ -1141,7 +1152,7 @@ git config --global color.ui auto
 
 ---
 
-# 21. Common Workflows
+# 23. Common Workflows
 
 ## Starting a New Project
 
@@ -1151,7 +1162,7 @@ mkdir my-project
 cd my-project
 
 # 2. Initialize Git
-git init
+git init -b main
 
 # 3. Create .gitignore
 curl -L https://www.toptal.com/developers/gitignore/api/python > .gitignore
@@ -1183,7 +1194,7 @@ cd project
 git remote add upstream https://github.com/original/project.git
 
 # 4. Create feature branch
-git checkout -b fix-bug
+git switch -c fix-bug
 
 # 5. Make changes
 # ... edit files ...
@@ -1194,8 +1205,8 @@ git commit -m "Fix: resolve bug in module X"
 git fetch upstream
 git rebase upstream/main
 
-# 7. Push to your fork
-git push origin fix-bug
+# 7. Push to your fork (-u, so that a plain "git push" works in step 9)
+git push -u origin fix-bug
 
 # 8. Create pull request on GitHub
 
@@ -1206,7 +1217,7 @@ git commit -m "Address review feedback"
 git push
 
 # 10. After merge, cleanup
-git checkout main
+git switch main
 git pull upstream main
 git push origin main
 git branch -d fix-bug
@@ -1221,7 +1232,7 @@ git branch -d fix-bug
 git fetch upstream
 
 # 2. Checkout main
-git checkout main
+git switch main
 
 # 3. Merge upstream
 git merge upstream/main
@@ -1236,9 +1247,9 @@ git push origin main
 # Emergency fix needed!
 
 # 1. Create hotfix from main
-git checkout main
+git switch main
 git pull
-git checkout -b hotfix/critical-bug
+git switch -c hotfix/critical-bug
 
 # 2. Fix the bug
 # ... fix code ...
@@ -1249,7 +1260,7 @@ git commit -m "Hotfix: resolve critical security issue"
 git push -u origin hotfix/critical-bug
 
 # 4. After expedited review, merge to main
-git checkout main
+git switch main
 git merge hotfix/critical-bug
 git push
 
@@ -1258,14 +1269,14 @@ git tag -a v1.2.1 -m "Hotfix release 1.2.1"
 git push --tags
 
 # 6. Merge back to develop
-git checkout develop
+git switch develop
 git merge hotfix/critical-bug
 git push
 ```
 
 ---
 
-# 22. Troubleshooting Guide
+# 24. Troubleshooting Guide
 
 ## Common Problems and Solutions
 
@@ -1274,19 +1285,20 @@ git push
 ```bash
 # Solution: Move commit to correct branch
 
-# 1. Note commit hash
-git log --oneline -1
+# Case A: the correct branch does not exist yet
+git branch correct-branch     # New branch keeps the commit
+git reset --hard HEAD~1       # Remove it from the current branch
+git switch correct-branch
 
-# 2. Create/switch to correct branch
-git checkout -b correct-branch
-
-# 3. Cherry-pick the commit
+# Case B: the correct branch already exists
+git log --oneline -1          # Note the commit hash
+git switch correct-branch
 git cherry-pick abc1234
-
-# 4. Go back and remove from wrong branch
-git checkout wrong-branch
+git switch wrong-branch
 git reset --hard HEAD~1
 ```
+
+**Note:** `git reset --hard` discards uncommitted changes. Use this only for commits you have not pushed.
 
 ### Problem: Need to Undo Last Commit
 
@@ -1337,9 +1349,11 @@ git merge --abort
 git rm --cached unwanted-file.txt
 git commit --amend --no-edit
 
-# Remove from history (dangerous!)
-git filter-branch --tree-filter 'rm -f passwords.txt' HEAD
+# Remove from all history (dangerous!): run in a fresh clone
+git filter-repo --invert-paths --path passwords.txt
 ```
+
+See Part 3, Recovering from Accidental Pushes, for the full procedure. Do not use `git filter-branch`: Git's own documentation advises against it.
 
 ### Problem: Need to Change Remote URL
 
@@ -1359,11 +1373,11 @@ git remote -v
 ```bash
 # Error: Updates were rejected
 
-# Solution: Pull first
-git pull origin main
+# Solution: Integrate the remote changes, then push again
+git pull --no-rebase origin main   # Or: git pull --rebase origin main
+git push origin main
 
-# If still fails, may need force push
-# (only if you're sure!)
+# Force push only if you deliberately rewrote your own branch
 git push --force-with-lease
 ```
 
@@ -1371,10 +1385,10 @@ git push --force-with-lease
 
 ```bash
 # Create branch to save work
-git checkout -b new-branch
+git switch -c new-branch
 
 # Or return to branch
-git checkout main
+git switch main
 ```
 
 ### Problem: Large File Error
@@ -1418,11 +1432,14 @@ git reset HEAD file.txt
 
 ### Recover Deleted File
 ```bash
-# If not committed yet
+# Deleted from the working directory only
 git restore file.txt
 
-# If committed then deleted
-git checkout HEAD~1 -- file.txt
+# Deleted with git rm, not committed yet
+git restore --staged --worktree file.txt
+
+# Deletion was committed in the last commit
+git restore --source=HEAD~1 file.txt
 ```
 
 ### Find Lost Commits
@@ -1431,14 +1448,14 @@ git checkout HEAD~1 -- file.txt
 git reflog
 
 # Recover commit
-git checkout abc1234
+git switch --detach abc1234
 # or
 git cherry-pick abc1234
 ```
 
 ---
 
-# 23. Exercises and Practice
+# 25. Exercises and Practice
 
 ## Exercise 1: Basic Workflow (15 min)
 
@@ -1446,8 +1463,8 @@ git cherry-pick abc1234
 
 ```bash
 # 1. Create repository
-mkdir git-practice && cd git-practice
-git init
+mkdir branch-practice && cd branch-practice
+git init -b main
 
 # 2. Create and commit file
 echo "Hello Git" > hello.txt
@@ -1474,7 +1491,7 @@ git commit -m "Add .gitignore"
 
 ```bash
 # 1. Create feature branch
-git checkout -b feature-greeting
+git switch -c feature-greeting
 
 # 2. Add feature
 echo "def greet(): print('Hello')" > greeting.py
@@ -1482,16 +1499,16 @@ git add greeting.py
 git commit -m "Add greeting function"
 
 # 3. Switch to main
-git checkout main
+git switch main
 
 # 4. Create another branch
-git checkout -b feature-farewell
+git switch -c feature-farewell
 echo "def goodbye(): print('Bye')" > farewell.py
 git add farewell.py
 git commit -m "Add farewell function"
 
 # 5. Merge both features
-git checkout main
+git switch main
 git merge feature-greeting
 git merge feature-farewell
 
@@ -1505,19 +1522,19 @@ git log --graph --oneline --all
 
 ```bash
 # 1. Setup
-git checkout -b branch-a main
+git switch -c branch-a main
 echo "Version A" > file.txt
 git add file.txt
 git commit -m "Add file from branch A"
 
 # 2. Create conflicting change
-git checkout -b branch-b main
+git switch -c branch-b main
 echo "Version B" > file.txt
 git add file.txt
 git commit -m "Add file from branch B"
 
 # 3. Merge and resolve
-git checkout main
+git switch main
 git merge branch-a  # Success
 git merge branch-b  # Conflict!
 
@@ -1530,10 +1547,10 @@ git commit -m "Resolve merge conflict"
 
 ## Exercise 4: Remote Operations (30 min)
 
-**Goal:** Practice with remotes
+**Goal:** Practice with remotes. You must be able to sign in to GitHub first: see [section 28](5-GUIDE-GITHUB-STEP-BY-STEP.md#28-account-and-authentication).
 
 ```bash
-# 1. Create repo on GitHub
+# 1. Create an EMPTY repo on GitHub (no README, .gitignore or license)
 
 # 2. Add remote
 git remote add origin <your-repo-url>
@@ -1542,7 +1559,7 @@ git remote add origin <your-repo-url>
 git push -u origin main
 
 # 4. Create feature branch
-git checkout -b feature-remote
+git switch -c feature-remote
 echo "remote content" > remote.txt
 git add remote.txt
 git commit -m "Add remote feature"
@@ -1554,9 +1571,43 @@ git push -u origin feature-remote
 # (Use GitHub web interface or clone in different directory)
 
 # 7. Pull changes
-git checkout main
+git switch main
 git pull origin main
 ```
+
+## Answers and Checkpoints for Exercises 1 to 4
+
+<details>
+<summary>Show checkpoints</summary>
+
+**Exercise 1.** `git rev-list --count HEAD` prints 3, and `git status` reports a clean working tree.
+
+**Exercise 2.** The first merge is a fast-forward, because `main` had not changed. The second creates a merge commit, because `main` had moved in the meantime. The graph therefore shows one fork and one join.
+
+**Exercise 3.** Git reports `CONFLICT (add/add)`, because both branches created `file.txt` and there is no common version of it. After resolution, `git log --merges -1` shows your merge commit, and `file.txt` contains no conflict markers.
+
+**Exercise 4.** After step 5, `git branch -vv` shows an upstream for `main` and `feature-remote`. If nobody changed `main` on the remote, step 7 prints "Already up to date". If you simulated a collaborator, the pull is a fast-forward, because you have no local commits on `main`.
+
+</details>
+
+## Case Studies
+
+Recommend a workflow for each team and give two reasons.
+
+1. Three students build a website in six weeks and deploy it whenever something is finished.
+2. A company supports versions 3 and 4 of a desktop program, with quarterly releases.
+3. A popular open source library receives changes from hundreds of strangers.
+
+<details>
+<summary>Discussion</summary>
+
+1. **Feature branches with pull requests (GitHub flow).** Short branches suit continuous delivery, and reviews share knowledge. Gitflow would add branches without benefit.
+2. **Gitflow or release branches.** Several versions need fixes in parallel, and releases require a stabilisation phase. The cost is more merging and a higher risk of forgetting to transfer a fix.
+3. **Forking workflow.** Strangers need no write access, and maintainers control what is merged. Automated checks and contribution guidelines are essential at this scale.
+
+These are recommendations, not laws. A good answer connects the workflow to team size, trust, release frequency and the number of supported versions.
+
+</details>
 
 ## Challenge Projects
 
@@ -1590,13 +1641,13 @@ git pull origin main
 
 ---
 
-# 24. Quick Reference
+# 26. Quick Reference
 
 ## Essential Commands
 
 ### Repository
 ```bash
-git init                    # Initialize repository
+git init -b main           # Initialize repository
 git clone <url>            # Clone repository
 git status                 # Check status
 ```
@@ -1614,8 +1665,8 @@ git diff                   # Show changes
 ```bash
 git branch                 # List branches
 git branch <name>          # Create branch
-git checkout <name>        # Switch branch
-git checkout -b <name>     # Create and switch
+git switch <name>          # Switch branch
+git switch -c <name>       # Create and switch
 git merge <branch>         # Merge branch
 git branch -d <name>       # Delete branch
 ```
@@ -1654,7 +1705,7 @@ git log --oneline          # Compact log
 git log --graph --all      # Visual log
 git show <commit>          # Show commit
 git reflog                 # Show reflog
-git checkout <commit>      # View old commit
+git switch --detach <commit> # View old commit
 ```
 
 ### Configuration
@@ -1679,7 +1730,7 @@ git config --list                        # List config
 Common Scenarios:
 
 1. Starting New Project
-   git init
+   git init -b main
    git add .
    git commit -m "Initial commit"
    git remote add origin <url>
@@ -1687,27 +1738,27 @@ Common Scenarios:
 
 2. Daily Work
    git pull
-   git checkout -b feature
+   git switch -c feature
    <make changes>
    git add .
    git commit -m "message"
-   git push origin feature
+   git push -u origin feature
 
 3. Before Merge
-   git checkout main
+   git switch main
    git pull
-   git checkout feature
+   git switch feature
    git merge main
    <resolve conflicts if any>
    git push
 
 4. Emergency Fix
    git stash
-   git checkout main
+   git switch main
    <fix bug>
    git commit -am "Fix"
    git push
-   git checkout -
+   git switch -
    git stash pop
 ```
 
@@ -1742,50 +1793,41 @@ After:   A ─ B ─ C ─ D' ─ E'
 
 ---
 
-# FINAL NOTES
+# Self-Assessment for Part 4
 
-## Learning Path
+1. What is `origin/main`, and when does it change?
+2. After `git fetch`, your files look the same. Did it work?
+3. Is `origin` a special name in Git?
+4. `git status` says "up to date with origin/main", although a colleague pushed five minutes ago. Explain.
+5. Why is pushing to a feature branch, followed by a pull request, preferable to pushing to `main`?
+6. When is it acceptable to force push?
+7. Your branch is 2 commits ahead and 3 behind its upstream. Which options do you have?
+8. A colleague proposes making one large commit at the end of each week. What are the disadvantages?
+9. What is the first command you run when something unexpected happens, and why?
 
-1. **Week 1**: Basics (init, add, commit, status)
-2. **Week 2**: Branching (branch, checkout, merge)
-3. **Week 3**: Conflicts and stashing
-4. **Week 4**: Remote operations (push, pull, PRs)
-5. **Week 5**: Advanced (rebase, reflog, bisect)
+<details>
+<summary>Show answers</summary>
 
-## Resources
+1. A remote-tracking branch: your local record of where `main` was on `origin` at the last contact. It changes when you fetch, pull or push, not when a colleague pushes.
+2. Yes. Fetch updates remote-tracking branches only. Look with `git log main..origin/main`, and integrate with a merge or rebase.
+3. No. It is the default name that `git clone` gives to the source. You can rename it.
+4. Git compares with the local record `origin/main`, without contacting the server. Run `git fetch` first.
+5. Changes are reviewed and tested before they affect everyone, `main` stays usable, and the discussion is documented.
+6. On a branch that only you use, for example after rebasing before review, preferably with `--force-with-lease`. Not on shared branches, unless the team has agreed.
+7. The branches have diverged. Merge the upstream, or rebase your 2 commits if they are not shared. Do not force push, because that would discard the 3 commits.
+8. It is hard to review, to revert in part and to search with `git bisect`. Work remains unsaved for days, and conflicts grow with the time since the last integration.
+9. `git status`. It changes nothing, shows the branch and any merge or rebase in progress, and usually suggests the next command.
 
-### Official Documentation
-- [Git Documentation](https://git-scm.com/doc)
-- [Pro Git Book](https://git-scm.com/book/en/v2)
+</details>
 
-### Practice
-- [Learn Git Branching](https://learngitbranching.js.org/)
-- [Git Exercises](https://gitexercises.fracz.com/)
+## Sources and Further Reading
 
-### Visualization
-- [Git Visualizer](https://git-school.github.io/visualizing-git/)
+- Chacon and Straub (2014), [chapter 5, "Distributed Git"](https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows)
+- Driessen (2010), [A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/), including the author's later note
+- GitHub, [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow)
 
-### Community
-- [Stack Overflow](https://stackoverflow.com/questions/tagged/git)
-
-
-## Key Takeaways
-
-1. **Commit often** - Small, focused commits
-2. **Use branches** - Isolate features
-3. **Write good messages** - Future you will thank you
-4. **Pull before push** - Stay synchronized
-5. **Don't panic** - Git has safety nets (reflog!)
-6. **Practice** - The more you use Git, the better
-7. **Ask for help** - Everyone struggled at first
+Full details are in [REFERENCES.md](REFERENCES.md).
 
 ---
 
-**Remember:** Git is a tool to help you, not hinder you. Master these basics, and you'll be a Git pro in no time!
-
-Good luck with your Git journey! 🚀
-
----
-
-*End of Complete Git Guide*
-*Version 1.0 - Based on Cloud Platform Development Week 4*
+*Continue to [Part 5](5-GUIDE-GITHUB-STEP-BY-STEP.md) for GitHub step by step*
