@@ -13,3 +13,8 @@ def total_hours(hours):
     if any(h < 0 for h in hours):
         raise ValueError("hours must not be negative")
     return sum(hours)
+
+
+def average_hours(hours):
+    """Return the average length of a study session."""
+    return total_hours(hours) / len(hours)
