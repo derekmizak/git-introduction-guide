@@ -13,3 +13,8 @@ def total_hours(hours):
     if any(h < 0 for h in hours):
         raise ValueError("hours must not be negative")
     return sum(hours)
+
+
+def longest_session(hours):
+    """Return the longest session, or 0 if there is none."""
+    return max(hours, default=0)

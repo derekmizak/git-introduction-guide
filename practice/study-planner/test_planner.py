@@ -20,6 +20,10 @@ class PlannerTest(unittest.TestCase):
     def test_remaining_is_never_negative(self):
         self.assertEqual(planner.hours_left([12], goal=10), 0)
 
+    def test_longest_session(self):
+        self.assertEqual(planner.longest_session([1, 3, 2]), 3)
+        self.assertEqual(planner.longest_session([]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
